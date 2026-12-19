@@ -16,19 +16,19 @@ Launch **Emberbound Playtest → Cinderwatch Ridge**.
 | Place | What happens |
 |---|---|
 | Western Approach | Follow the worn signal road through scrub. A scout can ambush the approach. |
-| Broken Signal Span | The dragon stops at the collapse. The far road is visible, and trail cairns mark both ways around the gap. |
-| North shelf and Hearth Grove | The shelf leads into a sheltered rest area. The dragon studies Ember-scar Stone when the rider approaches it. The east opening leads around the occupied Hold and Gate. |
-| South ledge and occupied road | The ledge rejoins the road by scavengers. Camp smoke marks Waystation Hold, and a Brute holds Old Watch Gate. |
+| Broken Signal Span | A washout took the bridge deck. Both anchor piers remain visible across the cut, making this the obvious place for a future dragon glide shortcut. |
+| Survey Trail and Hearth Grove | Follow cairns north above the ravine head, then descend along its far bank. The grove offers shelter and the Ember-scar Stone. |
+| Occupied road | The far road leads by scavengers. Camp smoke marks Waystation Hold, and a Brute guards Old Watch Gate. |
 | Bellkeeper’s Rest | A short side trail leads to a cracked watch bell and its intact rope. |
 | Ash Kilns | An occupied switchback with a lower loop around the old firing chambers. |
-| Rainwater Cistern | Follow the rim to inspect a basin where rain still gathers. |
+| Rainwater Cistern and south terraces | Follow the rim to inspect the basin, or take the wider route through the old quarry terraces. |
 | Last Beacon Steps | Climb the final switchback toward the eastern overlook. |
-| Ridge Outlook | Reaching the overlook stages a final dragon pause and reveals a distant watchfire. There is no encounter-clear requirement. |
+| Ridge Outlook | Reaching the overlook stages a final dragon pause and reveals a distant watchfire. The lantern arch leads to Second Watch, a compact arrival area with a beacon to inspect. |
 
-The expanded ridge bounds measure 4,640 × 1,085 world units, roughly 2.6 times the previous bounding area. The title screen uses original illustrated key art and animated embers. The combat report is docked on the right.
+The expanded ridge bounds measure 4,640 × 1,720 world units. The title screen uses original illustrated key art and animated embers. The combat report is docked on the right.
 
 The watchtower and sealed high ledge remain landmarks for later visits. Shift+R resets the route feedback, dragon moments, health, and encounter triggers through the existing playtest controls.
 
 ## Validation
 
-The Godot 4.8 headless physics check covers player clearance along both routes from the approach to the outlook, the direct span collision, the three dragon moments, and replay reset. An input-driven walk through the normal Cinderwatch shell also reached the outlook via the north shelf and grove. The target editor remains Godot 4.6. A first-visit playtest should judge whether the routes read clearly from the span, whether the quiet and occupied routes feel distinct, and whether the outlook feels like a destination.
+The Godot 4.8 headless checks cover clearance on the long survey trail and additional quarry loop, a blocked direct bridge crossing, and entry through the lantern arch into Second Watch. The arrival area loads a fresh rider and dragon for transition testing. Carrying health, inventory or encounter state between areas is a separate milestone. The target editor remains Godot 4.6.

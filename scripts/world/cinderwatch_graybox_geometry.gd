@@ -18,16 +18,28 @@ const ASH := Color(0.22, 0.16, 0.12, 0.45)
 
 const WORLD_X0 := -1200.0
 const WORLD_X1 := 3440.0
-const WORLD_Y0 := -760.0
-const WORLD_Y1 := 325.0
+const WORLD_Y0 := -1100.0
+const WORLD_Y1 := 620.0
 
 const ROAD_N := -55.0
 
 # Collapse ravine -- see across; cannot cross; routes around north/south
 const RAVINE_X0 := -490.0
 const RAVINE_X1 := -370.0
-const RAVINE_Y0 := -105.0
-const RAVINE_Y1 := 72.0
+const RAVINE_Y1 := WORLD_Y1
+const EXIT := Vector2(3235, -112)
+const GULLY_WEST := [
+	Vector2(-452, -650), Vector2(-517, -581), Vector2(-564, -475),
+	Vector2(-548, -349), Vector2(-510, -231), Vector2(-530, -115),
+	Vector2(-490, -18), Vector2(-490, 36), Vector2(-545, 138),
+	Vector2(-585, 275), Vector2(-659, 458), Vector2(-675, RAVINE_Y1),
+]
+const GULLY_EAST := [
+	Vector2(-433, -650), Vector2(-402, -579), Vector2(-377, -474),
+	Vector2(-354, -328), Vector2(-373, -225), Vector2(-351, -113),
+	Vector2(-370, -19), Vector2(-370, 37), Vector2(-363, 145),
+	Vector2(-348, 255), Vector2(-314, 410), Vector2(-303, RAVINE_Y1),
+]
 
 # Sheltered grove depression (north of ridge)
 const GROVE_X0 := -60.0
@@ -69,18 +81,26 @@ const ZONE_LAYOUT: Array[Dictionary] = [
 
 var _walls: Array[Rect2] = []
 var _scavenger: Array[Rect2] = []
-var _void_rects: Array[Rect2] = []
+var _gully := PackedVector2Array()
+var _cliffs: Array[PackedVector2Array] = []
 
 
 func _ready() -> void:
 	_walls = _build_walls()
 	_scavenger = _build_scavenger()
-	_void_rects = _build_voids()
+	_gully.append_array(PackedVector2Array(GULLY_WEST))
+	var east := GULLY_EAST.duplicate()
+	east.reverse()
+	_gully.append_array(PackedVector2Array(east))
+	_add_cliff_collision(_gully)
 	for rect in _walls:
-		_add_body(rect)
+		if _is_terrain_mass(rect):
+			var cliff := _cliff_outline(rect)
+			_cliffs.append(cliff)
+			_add_cliff_collision(cliff)
+		else:
+			_add_body(rect)
 	for rect in _scavenger:
-		_add_body(rect)
-	for rect in _void_rects:
 		_add_body(rect)
 	queue_redraw()
 
@@ -101,18 +121,20 @@ func _build_walls() -> Array[Rect2]:
 	w.append(Rect2(-290, 95, 1070, WORLD_Y1 - 95))
 	w.append(Rect2(780, 85, 800, WORLD_Y1 - 85))
 
-	# Raised ash banks contain the western approach and break up unused flats.
-	w.append(Rect2(-1200, -760, 365, 526))
-	w.append(Rect2(-835, -760, 445, 466))
-	w.append(Rect2(-390, -760, 330, 457))
-	w.append(Rect2(-60, -760, 390, 280))
-	w.append(Rect2(330, -760, 366, 481))
-	w.append(Rect2(696, -760, 364, 452))
-
-	# Scrub banks guide the turn onto the shelf immediately west of the span.
-	w.append(Rect2(-910, -160, 220, 44))
-	w.append(Rect2(-630, -222, 270, 32))
-	w.append(Rect2(-350, -235, 180, 40))
+	# The ravine cuts through the low road and cliffs. The old survey track
+	# climbs around its head through terraces formerly used by bridge crews.
+	w.append(Rect2(-1200, -1100, 240, 820))
+	w.append(Rect2(-960, -1100, 125, 690))
+	w.append(Rect2(-835, -1100, 445, 281))
+	w.append(Rect2(-390, -1100, 455, 271))
+	w.append(Rect2(65, -1100, 265, 620))
+	w.append(Rect2(330, -1100, 366, 821))
+	w.append(Rect2(696, -1100, 364, 792))
+	w.append(Rect2(-925, -204, 198, 55))
+	w.append(Rect2(-785, -446, 110, 42))
+	w.append(Rect2(-820, -637, 86, 102))
+	w.append(Rect2(-360, -580, 98, 44))
+	w.append(Rect2(-203, -430, 71, 48))
 
 	# Grove depression enclosure
 	w.append(Rect2(GROVE_X0, GROVE_Y0, GROVE_X1 - GROVE_X0, t))
@@ -142,16 +164,18 @@ func _build_walls() -> Array[Rect2]:
 
 	# Switchbacks past the gate are shaped by three long shoulders of rock.
 	w.append(Rect2(1100, -140, 200, 22))
-	w.append(Rect2(1060, -760, 410, 468))
-	w.append(Rect2(1500, -760, 410, 257))
-	w.append(Rect2(1900, -760, 700, 414))
-	w.append(Rect2(2600, -760, 840, 290))
-	w.append(Rect2(1880, -245, 165, 570))
+	w.append(Rect2(1060, -1100, 410, 808))
+	w.append(Rect2(1500, -1100, 410, 597))
+	w.append(Rect2(1900, -1100, 700, 754))
+	w.append(Rect2(2600, -1100, 840, 630))
+	w.append(Rect2(1880, -245, 165, 865))
 	w.append(Rect2(2220, -346, 490, 218))
 	w.append(Rect2(2380, -128, 290, 61))
-	w.append(Rect2(2810, -82, 630, 407))
-	w.append(Rect2(2240, 209, 570, 116))
-	w.append(Rect2(2045, 245, 205, 80))
+	w.append(Rect2(2810, -82, 630, 702))
+	w.append(Rect2(2210, 254, 163, 106))
+	w.append(Rect2(2530, 218, 147, 92))
+	w.append(Rect2(2460, 504, 345, 116))
+	w.append(Rect2(2045, 488, 350, 132))
 	w.append(Rect2(3350, -465, 90, 383))
 
 	# Broken structures shape short local loops.
@@ -165,11 +189,41 @@ func _build_walls() -> Array[Rect2]:
 	return w
 
 
-func _build_voids() -> Array[Rect2]:
-	# Ravine abyss -- blocks walking; drawn as collapse (far road visible beyond)
-	return [
-		Rect2(RAVINE_X0, RAVINE_Y0, RAVINE_X1 - RAVINE_X0, RAVINE_Y1 - RAVINE_Y0),
-	]
+func _is_terrain_mass(rect: Rect2) -> bool:
+	return rect.size.x >= 85.0 and rect.size.y >= 48.0
+
+
+func _cliff_outline(rect: Rect2) -> PackedVector2Array:
+	var corners := PackedVector2Array([
+		rect.position, Vector2(rect.end.x, rect.position.y), rect.end,
+		Vector2(rect.position.x, rect.end.y),
+	])
+	var outline := PackedVector2Array()
+	var limit := minf(24.0, minf(rect.size.x, rect.size.y) * 0.14)
+	for edge in range(4):
+		var start := corners[edge]
+		var end := corners[(edge + 1) % 4]
+		var direction := (end - start).normalized()
+		var inward := direction.orthogonal() * -1.0
+		var edge_length := start.distance_to(end)
+		var segments := maxi(2, ceili(edge_length / 95.0))
+		outline.append(start + direction * limit)
+		for index in range(1, segments):
+			var distance := edge_length * index / segments
+			var inset := limit * (0.5 + 0.5 * sin(start.x * 0.1 + edge * 2.1 + index * 1.61))
+			outline.append(start + direction * distance + inward * inset)
+		outline.append(end - direction * limit)
+	return outline
+
+
+func _add_cliff_collision(points: PackedVector2Array) -> void:
+	var body := StaticBody2D.new()
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var shape := CollisionPolygon2D.new()
+	shape.polygon = points
+	body.add_child(shape)
+	add_child(body)
 
 
 func _build_scavenger() -> Array[Rect2]:
@@ -208,7 +262,11 @@ func _draw() -> void:
 	_draw_eastern_landmarks()
 	_draw_outlook_haze()
 
+	for cliff in _cliffs:
+		_draw_cliff(cliff)
 	for rect in _walls:
+		if _is_terrain_mass(rect):
+			continue
 		var col := CLIFF
 		# Watch tower stone reads differently from cliff
 		if rect.position.x >= WATCH_X - 1.0 and rect.position.x <= WATCH_X + 1.0 and rect.size.y > 80.0:
@@ -229,12 +287,13 @@ func _draw() -> void:
 
 	_draw_landmarks()
 	_draw_structure_details()
+	_draw_survey_ruins()
 	# No zone name plates, no START/END markers, no route polylines
 
 
 func _draw_terrain_bands() -> void:
 	# Layered slopes extend beyond the ridge to give its edge depth.
-	draw_rect(Rect2(-2600, -1600, 7300, 2650), Color("#241e29"))
+	draw_rect(Rect2(-2600, -2200, 7300, 3300), Color("#241e29"))
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(-1850, 260), Vector2(-1000, 305), Vector2(-400, 205),
 		Vector2(360, 260), Vector2(1030, 140), Vector2(1700, 220),
@@ -269,12 +328,15 @@ func _draw_road() -> void:
 
 func _draw_detours() -> void:
 	_draw_trail(PackedVector2Array([
-		Vector2(-625, 8), Vector2(-590, -55), Vector2(-539, -151),
-		Vector2(-391, -151), Vector2(-240, -155), Vector2(-105, -166),
-		Vector2(22, -175), Vector2(65, -242),
+		Vector2(-628, 11), Vector2(-648, -95), Vector2(-610, -207),
+		Vector2(-668, -318), Vector2(-635, -469), Vector2(-704, -572),
+		Vector2(-671, -694), Vector2(-557, -741), Vector2(-421, -729),
+		Vector2(-294, -716), Vector2(-213, -647), Vector2(-196, -518),
+		Vector2(-116, -465), Vector2(-115, -338), Vector2(-109, -248), Vector2(-109, -169),
+		Vector2(24, -174), Vector2(65, -242),
 	]), 46, Color("#8a7753"))
 	_draw_trail(PackedVector2Array([
-		Vector2(-240, -155), Vector2(-212, -60), Vector2(-166, 31),
+		Vector2(-109, -169), Vector2(-128, -73), Vector2(-166, 31),
 	]), 37, Color("#78694f"))
 	_draw_trail(PackedVector2Array([
 		Vector2(65, -242), Vector2(107, -282), Vector2(238, -277),
@@ -282,39 +344,129 @@ func _draw_detours() -> void:
 		Vector2(706, -185), Vector2(912, -163), Vector2(980, 9),
 	]), 36, Color("#6d634a"))
 	_draw_trail(PackedVector2Array([
-		Vector2(-647, 15), Vector2(-562, 101), Vector2(-361, 102),
-		Vector2(-315, 94), Vector2(-256, 40),
-	]), 33, Color("#a18a63"))
-	for marker in [Vector2(-551, -59), Vector2(-516, -177), Vector2(-558, 82), Vector2(-354, 124)]:
-		draw_circle(marker, 8, Color("#302b27"))
-		draw_circle(marker + Vector2(-2, -3), 5, Color("#c0a780"))
+		Vector2(2124, -60), Vector2(2120, 97), Vector2(2147, 202),
+		Vector2(2140, 382), Vector2(2290, 401), Vector2(2472, 383),
+		Vector2(2670, 410), Vector2(2737, 304), Vector2(2734, 170), Vector2(2746, 44),
+	]), 44, Color("#786951"))
+	for marker in [Vector2(-653, -59), Vector2(-630, -192), Vector2(-694, -580),
+			Vector2(-504, -753), Vector2(-216, -618), Vector2(-116, -365), Vector2(2141, 201)]:
+		_draw_cairn(marker)
 
 
 func _draw_trail(points: PackedVector2Array, width: float, color: Color) -> void:
-	draw_polyline(points, color.darkened(0.25), width + 8, true)
-	draw_polyline(points, color, width, true)
-	for point in points:
-		draw_circle(point, width * 0.5, color, true, -1, true)
+	var spline := Curve2D.new()
+	spline.bake_interval = 12.0
+	for index in range(points.size()):
+		var prior := points[maxi(index - 1, 0)]
+		var next := points[mini(index + 1, points.size() - 1)]
+		var handle := (next - prior).limit_length(130.0) * 0.17
+		spline.add_point(points[index], -handle, handle)
+	var baked := spline.get_baked_points()
+	var west := PackedVector2Array()
+	var east := PackedVector2Array()
+	for index in range(baked.size()):
+		var point := baked[index]
+		var prior := baked[maxi(index - 1, 0)]
+		var next := baked[mini(index + 1, baked.size() - 1)]
+		var side := (next - prior).normalized().orthogonal()
+		var wave := sin(index * 0.49) * 3.6 + sin(index * 1.7) * 1.5
+		west.append(point + side * (width * 0.5 + wave))
+		east.append(point - side * (width * 0.5 - wave))
+		if index % 4 == 1:
+			_draw_path_shoulder(point + side * (width * 0.58 + 5.0), index)
+			_draw_path_shoulder(point - side * (width * 0.58 + 4.0), index + 14)
+	for index in range(1, west.size()):
+		draw_colored_polygon(PackedVector2Array([west[index - 1], east[index - 1], west[index]]), color)
+		draw_colored_polygon(PackedVector2Array([east[index - 1], east[index], west[index]]), color)
+	draw_polyline(baked, Color(0.26, 0.21, 0.16, 0.16), width * 0.18, true)
+	for index in range(2, baked.size() - 1, 2):
+		var offset := Vector2(sin(index * 2.72), cos(index * 1.89)) * width * 0.24
+		var pebble := baked[index] + offset
+		draw_line(pebble, pebble + Vector2(3.0 + (index % 5), -1), color.lightened(0.14), 1.5, true)
+
+
+func _draw_path_shoulder(point: Vector2, seed: int) -> void:
+	if seed % 3 == 0:
+		draw_circle(point, 3.0 + seed % 4, Color("#595041"), true)
+		draw_line(point + Vector2(-2, -1), point + Vector2(2, -2), Color("#87755c"), 1, true)
+	else:
+		for blade in [-4.0, 0.0, 4.0]:
+			draw_line(point, point + Vector2(blade, -6.0 - seed % 4), Color("#777655"), 1.4, true)
+
+
+func _draw_cairn(point: Vector2) -> void:
+	draw_circle(point + Vector2(2, 2), 11, Color("#322c2b"), true)
+	for tier in range(3):
+		var base := point - Vector2(0, tier * 4.0)
+		var radius := 8.0 - tier * 1.6
+		draw_colored_polygon(PackedVector2Array([
+			base + Vector2(-radius, 2), base + Vector2(-radius + 2, -3),
+			base + Vector2(radius - 1, -4), base + Vector2(radius, 1),
+		]), Color("#958269").lightened(tier * 0.07))
+
+
+func _draw_cliff(cliff: PackedVector2Array) -> void:
+	draw_colored_polygon(cliff, Color("#383439"))
+	var outline := cliff.duplicate()
+	outline.append(cliff[0])
+	draw_polyline(outline, Color("#756456"), 3.0, true)
+	for index in range(outline.size() - 1):
+		var start := outline[index]
+		var end := outline[index + 1]
+		var inward := (end - start).normalized().orthogonal() * -1.0
+		draw_colored_polygon(PackedVector2Array([start, end, end + inward * 14, start + inward * 14]),
+			Color("#574a44") if index % 2 == 0 else Color("#635347"))
+		if start.distance_to(end) > 22.0:
+			draw_line(start.lerp(end, 0.2) + inward * 18, start.lerp(end, 0.82) + inward * 20,
+				Color("#77665a"), 1.5, true)
 
 
 func _draw_ravine() -> void:
-	# Abyss -- readable as collapse, not a hallway wall
-	for rect in _void_rects:
-		draw_rect(rect, VOID, true)
+	draw_colored_polygon(_gully, Color("#231d2a"))
+	var stream := PackedVector2Array()
+	for index in range(GULLY_WEST.size()):
+		var left: Vector2 = GULLY_WEST[index]
+		var right: Vector2 = GULLY_EAST[index]
+		stream.append(left.lerp(right, 0.53 + sin(index * 1.6) * 0.13))
+		if index == 0:
+			continue
+		var prior_left: Vector2 = GULLY_WEST[index - 1]
+		var prior_right: Vector2 = GULLY_EAST[index - 1]
+		for band in range(3):
+			var inner := band * 0.105
+			var outer := inner + 0.105
+			var shade := Color("#8a6e59").lerp(Color("#352c3c"), band * 0.39)
+			draw_colored_polygon(PackedVector2Array([
+				prior_left.lerp(prior_right, inner), left.lerp(right, inner),
+				left.lerp(right, outer), prior_left.lerp(prior_right, outer),
+			]), shade)
+			draw_colored_polygon(PackedVector2Array([
+				prior_right.lerp(prior_left, inner), right.lerp(left, inner),
+				right.lerp(left, outer), prior_right.lerp(prior_left, outer),
+			]), shade.darkened(0.17))
+	draw_polyline(stream, Color("#34446a"), 11, true)
+	draw_polyline(stream, Color("#607586"), 3, true)
+	draw_polyline(PackedVector2Array(GULLY_WEST), Color("#baa082"), 3, true)
+	draw_polyline(PackedVector2Array(GULLY_EAST), Color("#baa082"), 3, true)
+	for bank in [RAVINE_X0, RAVINE_X1]:
+		var reach := 24.0 if bank == RAVINE_X0 else -22.0
+		for plank in range(6):
+			var y := -17.0 + plank * 7.0
+			var end: float = bank + reach * (0.65 + sin(plank * 1.7) * 0.27)
+			draw_line(Vector2(bank - reach * 0.7, y), Vector2(end, y + sin(plank) * 4),
+				Color("#a17e58").darkened((plank % 3) * 0.11), 4.5, true)
+		for side in [-1.0, 1.0]:
+			var pier := Vector2(bank - reach * 0.75, side * 29.0 + 1.0)
+			draw_rect(Rect2(pier - Vector2(7, 7), Vector2(14, 14)), Color("#423b3c"))
+			draw_circle(pier, 4.0, Color("#cfa779"), true)
+	draw_line(Vector2(-454, 43), Vector2(-411, 87), Color("#5c473d"), 5, true)
+	draw_line(Vector2(-412, 62), Vector2(-431, 95), Color("#6c534a"), 4, true)
 
-	# Broken deck stubs reaching into the void from both sides
-	draw_rect(Rect2(RAVINE_X0 - 8.0, -8.0, 28.0, 16.0), Color(0.34, 0.30, 0.24, 0.95), true)
-	draw_rect(Rect2(RAVINE_X0 - 4.0, 12.0, 18.0, 10.0), Color(0.28, 0.25, 0.20, 0.9), true)
-	draw_rect(Rect2(RAVINE_X1 - 20.0, -5.0, 32.0, 14.0), Color(0.34, 0.30, 0.24, 0.95), true)
-	draw_rect(Rect2(RAVINE_X1 - 12.0, 18.0, 22.0, 11.0), Color(0.28, 0.25, 0.20, 0.9), true)
-
-	# Fallen beam in the void (historical debris)
-	draw_rect(Rect2(RAVINE_X0 + 35.0, 5.0, 55.0, 8.0), Color(0.25, 0.22, 0.18, 0.85), true)
-
-	# Far road clearly continues beyond the collapse
-	draw_rect(Rect2(RAVINE_X1 + 4.0, -25.0, 90.0, 70.0), ROAD_EDGE, true)
-	draw_rect(Rect2(RAVINE_X1 + 10.0, -15.0, 75.0, 50.0), ROAD, true)
-
+	# The survey crew's anchors mark where the deck once met the piers.
+	for anchor in [Vector2(-507, 52), Vector2(-347, 50)]:
+		draw_circle(anchor, 11, Color("#625249"), true)
+		draw_arc(anchor, 6, 0, TAU, 14, Color("#46444a"), 2.5, true)
+		draw_circle(anchor, 2.5, Color("#cc9567"), true)
 
 
 func _draw_grove_floor() -> void:
@@ -376,6 +528,21 @@ func _oval_pool(center: Vector2, radii: Vector2) -> void:
 	draw_colored_polygon(water, Color("#365954"))
 
 
+func _draw_survey_ruins() -> void:
+	for site in [Vector2(-708, -472), Vector2(-587, -764), Vector2(-149, -581), Vector2(2320, 466)]:
+		draw_arc(site, 23, -PI * 0.86, PI * 0.69, 14, Color("#94836e"), 5, true)
+		draw_arc(site, 17, -PI * 0.86, PI * 0.69, 14, Color("#675c56"), 2, true)
+		draw_rect(Rect2(site - Vector2(5, 5), Vector2(10, 10)), Color("#584734"))
+	for grove in [Vector2(-840, -365), Vector2(-908, -534), Vector2(-687, -680),
+			Vector2(-321, -768), Vector2(-183, -515), Vector2(2070, 435), Vector2(2410, 424),
+			Vector2(2607, 457), Vector2(2783, 448)]:
+		for index in range(5):
+			var point: Vector2 = grove + Vector2.from_angle(index * 2.399) * (6.0 + index * 9.0)
+			draw_circle(point + Vector2(6, 6), 15.0, Color(0.11, 0.10, 0.14, 0.43), true)
+			draw_circle(point, 12.0, Color("#3d4b3d"), true)
+			draw_circle(point - Vector2(2, 3), 7.0, Color("#5c664a"), true)
+
+
 func _draw_structure_details() -> void:
 	for center in [Vector2(1607, -294), Vector2(1740, -385), Vector2(2942, -240)]:
 		draw_arc(center, 23, PI, TAU, 16, Color("#a98b72"), 7, true)
@@ -389,6 +556,10 @@ func _draw_structure_details() -> void:
 
 
 func _draw_outlook_haze() -> void:
+	_draw_trail(PackedVector2Array([OUTLOOK, Vector2(3248, -166), EXIT]), 35, Color("#8a7561"))
+	draw_arc(EXIT, 22, PI, TAU, 12, Color("#ceb18c"), 6, true)
+	draw_circle(EXIT - Vector2(17, 8), 4.0, Color("#f2ae60"), true)
+	draw_circle(EXIT - Vector2(-17, 8), 4.0, Color("#f2ae60"), true)
 	draw_circle(OUTLOOK, 61, Color(0.82, 0.68, 0.49, 0.24))
 	draw_arc(OUTLOOK, 55, -PI * 0.5, PI * 0.5, 20, Color("#ad9471"), 5, true)
 	draw_colored_polygon(PackedVector2Array([

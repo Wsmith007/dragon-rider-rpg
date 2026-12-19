@@ -8,6 +8,8 @@ const TEST_WORLD_SCENE := "res://scenes/world/TestWorld.tscn"
 const VERTICAL_SLICE_SCENE := "res://scenes/world/VerticalSlice_Level_P1.tscn"
 const CINDERWATCH_RIDGE_SCENE := "res://scenes/world/Cinderwatch_Ridge.tscn"
 
+const SECOND_WATCH_SCENE := "res://scenes/world/SecondWatch.tscn"
+
 const RETURN_MENU_ACTION := &"playtest_return_menu"
 
 

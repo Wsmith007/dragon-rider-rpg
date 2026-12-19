@@ -1,10 +1,10 @@
 extends "res://scripts/world/playtest_shell.gd"
-## Playtest shell for Cinderwatch Ridge Graybox Pass 1.
+## Shared playtest shell for the ridge and the Second Watch arrival area.
 
 
 const GAME_SCENE: PackedScene = preload("res://scenes/world/CinderwatchRidgeGame.tscn")
 
-var _game_root: Node2D
+@export var game_scene: PackedScene = GAME_SCENE
 
 
 func _ready() -> void:
@@ -14,13 +14,14 @@ func _ready() -> void:
 
 
 func _wire_when_ready() -> void:
-	_wire_game_scene(get_game_root())
+	var game := game_scene.instantiate() as Node2D
+	get_game_viewport().add_child(game)
+	_wire_game_scene(game)
 
 
 func _wire_game_scene(game_root: Node2D) -> void:
 	if game_root == null:
 		return
-	_game_root = game_root
 
 	RelationshipSystem.setup_from_scene(game_root)
 
@@ -74,7 +75,7 @@ func _restart_gameplay() -> void:
 	for child in get_game_viewport().get_children():
 		child.queue_free()
 	await get_tree().process_frame
-	var game := GAME_SCENE.instantiate() as Node2D
+	var game := game_scene.instantiate() as Node2D
 	get_game_viewport().add_child(game)
 	_wire_game_scene(game)
 	print("CINDERWATCH | full reload | Ctrl+Shift+R")

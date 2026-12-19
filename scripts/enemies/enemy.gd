@@ -1162,7 +1162,7 @@ func _ensure_weapon_visual() -> void:
 		_visual.add_child(_weapon_pivot)
 	_weapon_blade = _weapon_pivot.get_node_or_null("WeaponBlade") as Polygon2D
 	if _weapon_blade == null:
-		_weapon_blade = Polygon2D.new()
+		_weapon_blade = preload("res://scripts/visual/weapon_art.gd").new()
 		_weapon_blade.name = "WeaponBlade"
 		_weapon_blade.z_index = 1
 		_weapon_pivot.add_child(_weapon_blade)
@@ -1173,8 +1173,7 @@ func _apply_weapon_style_for_archetype(archetype: VerticalSliceArchetypePresets.
 	if _weapon_blade == null or _weapon_pivot == null:
 		return
 	_weapon_style = EnemyWeaponStyle.style_for_archetype(int(archetype))
-	_weapon_blade.polygon = _weapon_style.get("blade_polygon", PackedVector2Array())
-	_weapon_blade.color = _weapon_style.get("blade_color", Color.WHITE)
+	_weapon_blade.set_form(_weapon_style["form"])
 	_weapon_blade.scale = _weapon_style.get("blade_scale", Vector2.ONE)
 	_reset_weapon_pose()
 

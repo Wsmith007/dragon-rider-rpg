@@ -124,8 +124,16 @@ func _draw_dragon() -> void:
 	_limb(Vector2(0, 12), Vector2(-2, 28), scales, 8)
 	_limb(Vector2(-2, 28), tail, scales, 4.6)
 	_plate([tail + Vector2(-3, -6), tail + Vector2(5, -4), tail + Vector2(0, 4)], membrane)
+	# Ground contact sits behind the shoulder-mounted wings.
 	for side in [-1.0, 1.0]:
-		var shoulder := Vector2(side * 7, -9)
+		for end in [-1.0, 1.0]:
+			var foot := Vector2(side * 16, end * 11 + gait * side * end)
+			_limb(Vector2(side * 6, end * 8), foot, scales, 5)
+			for claw in range(3):
+				draw_line(foot + Vector2(side * claw * 1.25, 0),
+					foot + Vector2(side * (claw * 1.25 + 1), -3), BRASS, 1, true)
+	for side in [-1.0, 1.0]:
+		var shoulder := Vector2(side * 5.5, -11)
 		var elbow := Vector2(side * 22 * wing_spread, -20 + _pose * 2)
 		var tip := Vector2(side * 38 * wing_spread, 3 - _pose * 10)
 		var curved_edge := Vector2(side * 24 * wing_spread, 6)
@@ -134,14 +142,10 @@ func _draw_dragon() -> void:
 		draw_polyline(PackedVector2Array([shoulder, elbow, tip]), ridge, 2.1, true)
 		draw_line(elbow, curved_edge, Color("#b97960"), 1.5, true)
 		draw_line(elbow, Vector2(side * 12, 9), Color("#b97960"), 1.1, true)
-		for end in [-1.0, 1.0]:
-			var foot := Vector2(side * 16, end * 11 + gait * side * end)
-			_limb(Vector2(side * 6, end * 8), foot, scales, 5)
-			for claw in range(3):
-				draw_line(foot + Vector2(side * claw * 1.25, 0),
-					foot + Vector2(side * (claw * 1.25 + 1), -3), BRASS, 1, true)
 	_oval(Vector2(0, 2), Vector2(11, 19), INK)
 	_oval(Vector2(0, 0), Vector2(9.2, 17.2), scales)
+	for side in [-1.0, 1.0]:
+		_limb(Vector2(side * 3, -9), Vector2(side * 12, -15 + _pose * 2), ridge, 4)
 	for index in range(7):
 		var back := Vector2(0, -12 + index * 4.5)
 		_plate([back + Vector2(0, -4), back + Vector2(3, 2), back + Vector2(-3, 2)], ridge)

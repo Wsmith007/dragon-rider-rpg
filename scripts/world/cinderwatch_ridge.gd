@@ -18,6 +18,7 @@ const STONE_WAIT_SECONDS := 2.8
 var _core_memory_staged := false
 var _ember_stone_staged := false
 var _outlook_reached := false
+var _leaving := false
 var _visited_landmarks: Dictionary = {}
 var _moment_wait_position := Vector2.ZERO
 @onready var _moment_timer: Timer = $DragonMomentTimer
@@ -138,6 +139,13 @@ func _bind_dragon_staging_areas() -> void:
 		_on_outlook_entered
 	)
 
+	_add_staging_trigger(
+		staging,
+		"SecondWatchExit",
+		Rect2(CinderwatchGrayboxGeometry.EXIT - Vector2(18, 13), Vector2(36, 26)),
+		_on_exit_entered
+	)
+
 
 func _add_staging_trigger(parent: Node2D, trigger_name: String, rect: Rect2, callback: Callable) -> void:
 	var area := Area2D.new()
@@ -176,7 +184,7 @@ func _on_core_memory_span_entered(body: Node2D) -> void:
 	if _core_memory_staged:
 		return
 	_core_memory_staged = true
-	_show_moment("Your dragon stops at the broken span. A worn trail climbs around the cleft.")
+	_show_moment("The bridge is gone. Follow the survey cairns around the head of the ravine.")
 	_stage_dragon_wait(_geometry.get_span_wait_position(), CORE_MEMORY_WAIT_SECONDS)
 	print("CINDERWATCH | Core Memory staging | shared observation at ravine")
 
@@ -203,8 +211,26 @@ func _on_outlook_entered(body: Node2D) -> void:
 		return
 	_outlook_reached = true
 	_stage_dragon_wait(CinderwatchGrayboxGeometry.OUTLOOK + Vector2(28, 13), 4.0)
-	_show_moment("Ridge Outlook reached. Beyond the ash, another watchfire burns.")
+	_show_moment("Ridge Outlook reached. Enter the lantern arch to follow the watchfire.")
 	print("CINDERWATCH | Ridge Outlook reached")
+
+
+func _on_exit_entered(body: Node2D) -> void:
+	if not body.is_in_group("player") or _leaving:
+		return
+	_leaving = true
+	_change_to_second_watch.call_deferred()
+
+
+func _change_to_second_watch() -> void:
+	var audio := get_node_or_null("/root/GameAudio") as GameAudioService
+	if audio != null:
+		audio.unbind_game_root()
+	if not PlaytestNavigation.change_scene(get_tree(), PlaytestNavigation.SECOND_WATCH_SCENE, "Cinderwatch exit"):
+		_leaving = false
+		if audio != null:
+			audio.bind_game_root(self)
+		_show_moment("The path to Second Watch could not be loaded.")
 
 
 func _stage_dragon_wait(position: Vector2, seconds: float) -> void:
