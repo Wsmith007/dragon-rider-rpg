@@ -1,5 +1,6 @@
-[gd_scene load_steps=6 format=3 uid="uid://benemy001"]
+[gd_scene load_steps=7 format=3 uid="uid://benemy001"]
 
+[ext_resource type="Script" path="res://scripts/visual/character_art.gd" id="99_art"]
 [ext_resource type="Script" path="res://scripts/enemies/enemy.gd" id="1_enemy"]
 [ext_resource type="Script" path="res://scripts/systems/health.gd" id="2_health"]
 [ext_resource type="Script" path="res://scripts/ui/health_bar_2d.gd" id="3_healthbar"]
@@ -18,8 +19,8 @@ script = ExtResource("1_enemy")
 shape = SubResource("CircleShape2D_enemy")
 
 [node name="Visual" type="Polygon2D" parent="."]
-color = Color(0.75, 0.15, 0.2, 1)
-polygon = PackedVector2Array(-12, -14, 12, -14, 14, 6, 0, 16, -14, 6)
+script = ExtResource("99_art")
+role = 2
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("2_health")

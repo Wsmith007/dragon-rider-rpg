@@ -16,11 +16,10 @@ const HOLD_DIRT := Color(0.24, 0.18, 0.12, 0.55)
 const VOID := Color(0.04, 0.05, 0.06, 1.0)
 const ASH := Color(0.22, 0.16, 0.12, 0.45)
 
-# Same footprint as Pass 1
 const WORLD_X0 := -1200.0
-const WORLD_X1 := 1580.0
-const WORLD_Y0 := -520.0
-const WORLD_Y1 := 170.0
+const WORLD_X1 := 3440.0
+const WORLD_Y0 := -760.0
+const WORLD_Y1 := 325.0
 
 const ROAD_N := -55.0
 
@@ -46,7 +45,9 @@ const WATCH_Y := -210.0
 const WATCH_W := 56.0
 const WATCH_H := 150.0
 
-const OUTLOOK := Vector2(1430, -15)
+const BELLCOURT := Vector2(1340, -200)
+const CISTERN := Vector2(2525, 118)
+const OUTLOOK := Vector2(3240, -205)
 const EMBER_STONE := Vector2(55.0, -300.0)
 
 # Soft zone rects for announce only -- NOT drawn as room boxes
@@ -59,7 +60,11 @@ const ZONE_LAYOUT: Array[Dictionary] = [
 	{"name": "Ashroad Watch", "rect": Rect2(40, -100, 280, 180), "kind": "watch"},
 	{"name": "Waystation Hold", "rect": Rect2(300, -80, 320, 170), "kind": "hold"},
 	{"name": "Old Watch Gate", "rect": Rect2(580, -70, 180, 150), "kind": "gate"},
-	{"name": "Ridge Outlook", "rect": Rect2(920, -110, 600, 220), "kind": "outlook"},
+	{"name": "Bellkeeper’s Rest", "rect": Rect2(1100, -105, 330, 210), "kind": "rest"},
+	{"name": "Ash Kilns", "rect": Rect2(1470, -455, 560, 400), "kind": "kilns"},
+	{"name": "Rainwater Cistern", "rect": Rect2(2130, -30, 515, 270), "kind": "cistern"},
+	{"name": "Last Beacon Steps", "rect": Rect2(2720, -405, 310, 430), "kind": "beacon"},
+	{"name": "Ridge Outlook", "rect": Rect2(3090, -395, 220, 355), "kind": "outlook"},
 ]
 
 var _walls: Array[Rect2] = []
@@ -96,8 +101,13 @@ func _build_walls() -> Array[Rect2]:
 	w.append(Rect2(-290, 95, 1070, WORLD_Y1 - 95))
 	w.append(Rect2(780, 85, 800, WORLD_Y1 - 85))
 
-	# --- North ridge shelf / highland ---
-	w.append(Rect2(WORLD_X0, WORLD_Y0 + t, 320.0, 40.0))
+	# Raised ash banks contain the western approach and break up unused flats.
+	w.append(Rect2(-1200, -760, 365, 526))
+	w.append(Rect2(-835, -760, 445, 466))
+	w.append(Rect2(-390, -760, 330, 457))
+	w.append(Rect2(-60, -760, 390, 280))
+	w.append(Rect2(330, -760, 366, 481))
+	w.append(Rect2(696, -760, 364, 452))
 
 	# Scrub banks guide the turn onto the shelf immediately west of the span.
 	w.append(Rect2(-910, -160, 220, 44))
@@ -124,16 +134,33 @@ func _build_walls() -> Array[Rect2]:
 	w.append(Rect2(540.0, ROAD_N - t - 22.0, 70.0, t))
 	w.append(Rect2(700.0, ROAD_N - t - 50.0, 180.0, t))
 	w.append(Rect2(980.0, ROAD_N - t - 60.0, 280.0, t))
-	w.append(Rect2(1300.0, ROAD_N - t - 28.0, 260.0, t))
 
 	# Old watch gate -- ruined gatehouse (asymmetric), not arena pillars
 	w.append(Rect2(610.0, ROAD_N - 10.0, 28.0, 48.0))
 	w.append(Rect2(655.0, 15.0, 22.0, 55.0))
 	w.append(Rect2(600.0, ROAD_N - 18.0, 80.0, 14.0))
 
-	# Outlook cliffs pull back
-	w.append(Rect2(1100.0, -140.0, 200.0, t))
-	w.append(Rect2(1400.0, -100.0, 160.0, t))
+	# Switchbacks past the gate are shaped by three long shoulders of rock.
+	w.append(Rect2(1100, -140, 200, 22))
+	w.append(Rect2(1060, -760, 410, 468))
+	w.append(Rect2(1500, -760, 410, 257))
+	w.append(Rect2(1900, -760, 700, 414))
+	w.append(Rect2(2600, -760, 840, 290))
+	w.append(Rect2(1880, -245, 165, 570))
+	w.append(Rect2(2220, -346, 490, 218))
+	w.append(Rect2(2380, -128, 290, 61))
+	w.append(Rect2(2810, -82, 630, 407))
+	w.append(Rect2(2240, 209, 570, 116))
+	w.append(Rect2(2045, 245, 205, 80))
+	w.append(Rect2(3350, -465, 90, 383))
+
+	# Broken structures shape short local loops.
+	w.append(Rect2(1580, -323, 54, 58))
+	w.append(Rect2(1710, -423, 61, 70))
+	w.append(Rect2(2175, 85, 132, 45))
+	w.append(Rect2(2370, 174, 90, 28))
+	w.append(Rect2(2900, -274, 85, 67))
+	w.append(Rect2(3130, -320, 68, 58))
 
 	return w
 
@@ -178,6 +205,7 @@ func _draw() -> void:
 	_draw_ravine()
 	_draw_hold_stain()
 	_draw_watch_beacon()
+	_draw_eastern_landmarks()
 	_draw_outlook_haze()
 
 	for rect in _walls:
@@ -188,27 +216,35 @@ func _draw() -> void:
 		elif rect.size.y <= 16.0 and rect.position.y < ROAD_N:
 			col = CLIFF_LIP
 		draw_rect(rect, col, true)
+		draw_line(rect.position, Vector2(rect.end.x, rect.position.y), col.lightened(0.25), 3, true)
+		draw_line(Vector2(rect.position.x, rect.end.y - 2.0), rect.end - Vector2(0, 2), col.darkened(0.30), 4, true)
+		if rect.size.y >= 60.0 and rect.size.x >= 32.0:
+			var end_x := rect.end.x - 8.0
+			for band in range(1, int(rect.size.y / 36.0) + 1):
+				var y := rect.position.y + 28.0 * band
+				draw_line(Vector2(rect.position.x + 6, y), Vector2(end_x, y + 7), col.lightened(0.10), 2, true)
 
 	for rect in _scavenger:
 		draw_rect(rect, SCAVENGER, true)
 
 	_draw_landmarks()
+	_draw_structure_details()
 	# No zone name plates, no START/END markers, no route polylines
 
 
 func _draw_terrain_bands() -> void:
 	# Layered slopes extend beyond the ridge to give its edge depth.
-	draw_rect(Rect2(-1900, -950, 4300, 1650), Color("#241e29"))
+	draw_rect(Rect2(-2600, -1600, 7300, 2650), Color("#241e29"))
 	draw_colored_polygon(PackedVector2Array([
 		Vector2(-1850, 260), Vector2(-1000, 305), Vector2(-400, 205),
 		Vector2(360, 260), Vector2(1030, 140), Vector2(1700, 220),
-		Vector2(2400, 110), Vector2(2400, 720), Vector2(-1850, 720),
+		Vector2(4600, 110), Vector2(4600, 950), Vector2(-1850, 720),
 	]), Color("#363044"))
 	draw_rect(Rect2(WORLD_X0, WORLD_Y0, WORLD_X1 - WORLD_X0, WORLD_Y1 - WORLD_Y0), Color("#494438"))
 	draw_rect(Rect2(WORLD_X0, WORLD_Y0, WORLD_X1 - WORLD_X0, 290), SCRUB)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 2716
-	for index in range(520):
+	for index in range(1200):
 		var point := Vector2(rng.randf_range(WORLD_X0, WORLD_X1), rng.randf_range(WORLD_Y0, WORLD_Y1))
 		draw_line(point, point + Vector2(rng.randf_range(3, 14), -2), Color(0.7, 0.62, 0.49, 0.17), 2)
 
@@ -221,7 +257,13 @@ func _draw_road() -> void:
 	_draw_trail(PackedVector2Array([
 		Vector2(RAVINE_X1, 10), Vector2(-220, 33), Vector2(-70, 42),
 		Vector2(155, 5), Vector2(360, 6), Vector2(565, -8),
-		Vector2(632, 0), Vector2(720, -8), Vector2(990, 15), OUTLOOK,
+		Vector2(632, 0), Vector2(720, -8), Vector2(990, 15),
+		Vector2(1280, 10), Vector2(1470, -55), Vector2(1500, -233),
+		Vector2(1535, -393), Vector2(1658, -455), Vector2(1837, -462), Vector2(1860, -314),
+		Vector2(1973, -305), Vector2(2108, -292), Vector2(2124, -60),
+		Vector2(2300, 15), Vector2(2500, 52), Vector2(2746, 44),
+		Vector2(2749, -145), Vector2(2770, -320), Vector2(2868, -387),
+		Vector2(3096, -391), Vector2(3275, -355), OUTLOOK,
 	]), 72, Color("#78644d"))
 
 
@@ -300,16 +342,62 @@ func _draw_watch_beacon() -> void:
 		draw_circle(point, 5, Color("#ef9c56"))
 
 
+func _draw_eastern_landmarks() -> void:
+	# Abandoned bellcourt, kiln shelves, and a small reservoir beside the road.
+	_draw_trail(PackedVector2Array([Vector2(1220, 8), Vector2(1350, -60), BELLCOURT]),
+		35, Color("#736747"))
+	draw_circle(BELLCOURT, 41, Color("#665743"))
+	draw_arc(BELLCOURT, 31, 0, TAU, 28, Color("#bca380"), 4, true)
+	draw_circle(BELLCOURT, 10, Color("#a27945"))
+	draw_line(Vector2(1308, -218), Vector2(1371, -218), Color("#332825"), 7, true)
+
+	_draw_trail(PackedVector2Array([Vector2(1510, -274), Vector2(1670, -216), Vector2(1800, -263),
+		Vector2(1822, -445)]), 35, Color("#745247"))
+	_draw_trail(PackedVector2Array([Vector2(2300, 15), Vector2(2340, 105), Vector2(2510, 153),
+		Vector2(2640, 132), Vector2(2746, 44)]), 46, Color("#697064"))
+	_oval_pool(CISTERN, Vector2(68, 36))
+	for index in range(7):
+		var x := 2483.0 + index * 12.0
+		draw_line(Vector2(x, 110 + sin(index * 2.0) * 12), Vector2(x + 13, 110 + sin(index * 2.0) * 12),
+			Color("#78a49e"), 1.5, true)
+	for index in range(10):
+		var tread := Vector2(2726, -109 - index * 13)
+		draw_line(tread, tread + Vector2(53, -3), Color("#ad9680"), 2.5, true)
+
+
+func _oval_pool(center: Vector2, radii: Vector2) -> void:
+	var lip := PackedVector2Array()
+	var water := PackedVector2Array()
+	for index in range(24):
+		var dir := Vector2.from_angle(TAU * index / 24.0)
+		lip.append(center + dir * (radii + Vector2(6, 6)))
+		water.append(center + dir * radii)
+	draw_colored_polygon(lip, Color("#554e48"))
+	draw_colored_polygon(water, Color("#365954"))
+
+
+func _draw_structure_details() -> void:
+	for center in [Vector2(1607, -294), Vector2(1740, -385), Vector2(2942, -240)]:
+		draw_arc(center, 23, PI, TAU, 16, Color("#a98b72"), 7, true)
+		draw_circle(center + Vector2(0, 9), 14, Color("#27202a"))
+		draw_circle(center + Vector2(0, 9), 4, Color("#c36941"))
+	for center in [Vector2(352, -16), Vector2(461, 59), Vector2(838, -69), Vector2(1353, -159),
+			Vector2(2214, 74), Vector2(2683, 119), Vector2(3024, -367)]:
+		draw_line(center, center + Vector2(0, -22), Color("#33282a"), 3, true)
+		draw_colored_polygon(PackedVector2Array([center + Vector2(0, -22), center + Vector2(17, -19),
+			center + Vector2(12, -10), center + Vector2(0, -12)]), Color("#a45d43"))
+
+
 func _draw_outlook_haze() -> void:
-	draw_circle(OUTLOOK, 54, Color(0.82, 0.68, 0.49, 0.24))
-	draw_arc(OUTLOOK, 51, -PI * 0.5, PI * 0.5, 20, Color("#ad9471"), 5, true)
+	draw_circle(OUTLOOK, 61, Color(0.82, 0.68, 0.49, 0.24))
+	draw_arc(OUTLOOK, 55, -PI * 0.5, PI * 0.5, 20, Color("#ad9471"), 5, true)
 	draw_colored_polygon(PackedVector2Array([
-		Vector2(1590, 20), Vector2(1670, -47), Vector2(1735, -59),
-		Vector2(1790, -115), Vector2(1910, -74), Vector2(2060, 25),
+		Vector2(3440, -15), Vector2(3560, -125), Vector2(3690, -147),
+		Vector2(3830, -253), Vector2(4010, -213), Vector2(4300, -85), Vector2(4340, 240),
 	]), Color("#5e5266"))
-	draw_rect(Rect2(1780, -159, 21, 51), Color("#403646"))
-	draw_rect(Rect2(1777, -163, 27, 8), Color("#403646"))
-	draw_circle(Vector2(1790, -154), 3, Color("#edb478"))
+	draw_rect(Rect2(3815, -316, 27, 68), Color("#403646"))
+	draw_rect(Rect2(3811, -320, 35, 8), Color("#403646"))
+	draw_circle(Vector2(3828, -308), 4, Color("#edb478"))
 
 
 func _draw_landmarks() -> void:

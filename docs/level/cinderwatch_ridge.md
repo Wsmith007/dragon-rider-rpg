@@ -19,7 +19,13 @@ Launch **Emberbound Playtest → Cinderwatch Ridge**.
 | Broken Signal Span | The dragon stops at the collapse. The far road is visible, and trail cairns mark both ways around the gap. |
 | North shelf and Hearth Grove | The shelf leads into a sheltered rest area. The dragon studies Ember-scar Stone when the rider approaches it. The east opening leads around the occupied Hold and Gate. |
 | South ledge and occupied road | The ledge rejoins the road by scavengers. Camp smoke marks Waystation Hold, and a Brute holds Old Watch Gate. |
+| Bellkeeper’s Rest | A short side trail leads to a cracked watch bell and its intact rope. |
+| Ash Kilns | An occupied switchback with a lower loop around the old firing chambers. |
+| Rainwater Cistern | Follow the rim to inspect a basin where rain still gathers. |
+| Last Beacon Steps | Climb the final switchback toward the eastern overlook. |
 | Ridge Outlook | Reaching the overlook stages a final dragon pause and reveals a distant watchfire. There is no encounter-clear requirement. |
+
+The expanded ridge bounds measure 4,640 × 1,085 world units, roughly 2.6 times the previous bounding area. The title screen uses original illustrated key art and animated embers. The combat report is docked on the right.
 
 The watchtower and sealed high ledge remain landmarks for later visits. Shift+R resets the route feedback, dragon moments, health, and encounter triggers through the existing playtest controls.
 

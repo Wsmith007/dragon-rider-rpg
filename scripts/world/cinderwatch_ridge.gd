@@ -18,6 +18,7 @@ const STONE_WAIT_SECONDS := 2.8
 var _core_memory_staged := false
 var _ember_stone_staged := false
 var _outlook_reached := false
+var _visited_landmarks: Dictionary = {}
 var _moment_wait_position := Vector2.ZERO
 @onready var _moment_timer: Timer = $DragonMomentTimer
 
@@ -57,6 +58,15 @@ func _configure_encounters() -> void:
 		$Encounters/OldWatchGate,
 		"Old Watch Gate",
 		[{"archetype": VerticalSliceArchetypePresets.Archetype.BRUTE, "offset": Vector2(0, 0)}],
+	)
+
+	_setup_encounter(
+		$Encounters/AshKilns,
+		"Ash Kilns",
+		[
+			{"archetype": VerticalSliceArchetypePresets.Archetype.SCOUT, "offset": Vector2(29, 24)},
+			{"archetype": VerticalSliceArchetypePresets.Archetype.RAIDER, "offset": Vector2(57, -3)},
+		],
 	)
 
 
@@ -108,6 +118,18 @@ func _bind_dragon_staging_areas() -> void:
 		"EmberScarStone",
 		Rect2(10, -310, 70, 70),
 		_on_ember_stone_entered
+	)
+	_add_staging_trigger(
+		staging,
+		"Bellcourt",
+		Rect2(CinderwatchGrayboxGeometry.BELLCOURT - Vector2(34, 34), Vector2(68, 68)),
+		_on_landmark_entered.bind("bellcourt", "The bell is cracked. Its rope still bears the old watch’s knot.")
+	)
+	_add_staging_trigger(
+		staging,
+		"Cistern",
+		Rect2(CinderwatchGrayboxGeometry.CISTERN - Vector2(42, 22), Vector2(84, 44)),
+		_on_landmark_entered.bind("cistern", "Rainwater still gathers in the basin beneath the ash.")
 	)
 	_add_staging_trigger(
 		staging,
@@ -169,6 +191,13 @@ func _on_ember_stone_entered(body: Node2D) -> void:
 	print("CINDERWATCH | Ember-scar Stone staging")
 
 
+func _on_landmark_entered(body: Node2D, landmark: String, detail: String) -> void:
+	if not body.is_in_group("player") or _visited_landmarks.has(landmark):
+		return
+	_visited_landmarks[landmark] = true
+	_show_moment(detail)
+
+
 func _on_outlook_entered(body: Node2D) -> void:
 	if not body.is_in_group("player") or _outlook_reached:
 		return
@@ -226,6 +255,7 @@ func restart_slice() -> void:
 	_core_memory_staged = false
 	_ember_stone_staged = false
 	_outlook_reached = false
+	_visited_landmarks.clear()
 	_moment_timer.stop()
 	_player.global_position = SPAWN_PLAYER
 	_player.velocity = Vector2.ZERO
