@@ -1,6 +1,6 @@
 # Emberbound — World Bible
 
-**Revision:** 0.1 — recovered lore consolidation, approved for repository inclusion  
+**Revision:** 0.2 — foundational worldbuilding session, December 19, 2026  
 **Scope:** Fiction and long-term narrative intent; not an implementation specification.  
 **Authority:** Supporting design document; established lore is the central reference for fictional history, subject to existing approved fiction and explicit user decisions. Do not override existing Level 1 design constitutions or live system checkpoints.  
 **Recovery date:** December 18, 2026 (local time).
@@ -16,7 +16,7 @@
 
 The four playable peoples are Humans, Elves, Dwarves and Veyrin. All four existed before dragon bonding was discovered. Dragons also existed independently and were originally wild and unbonded.
 
-| People | Lifespan |
+| People | Natural (unbonded) lifespan |
 |---|---|
 | Humans | Approximately 100 years |
 | Elves | Ageless, but can be killed |
@@ -24,14 +24,14 @@ The four playable peoples are Humans, Elves, Dwarves and Veyrin. All four existe
 | Veyrin | Approximately 200 years |
 | Dragons | Ageless, but can be killed |
 
-Ageless does not mean invulnerable. Exact aging, maturation, reproduction, demographics and origins remain open.
+Ageless does not mean invulnerable. Exact maturation, reproduction and demographics remain open. Bonded longevity and unknowable origins are established in section 13.
 
 ## 3. Historical sequence — established
 
 1. All four peoples and wild dragons exist before bonding.
 2. Elves first discover dragon bonding.
 3. Humans copy the discovery relatively shortly afterward.
-4. Dwarves and Veyrin adopt bonding much later, under pressure. The precise nature of that pressure is not recovered.
+4. Dwarves and Veyrin adopt bonding much later, under pressure. Human riders' emerging magical abilities and longevity contributed to the changing balance of power; specific events and pressures remain open.
 5. The current era is marked by increasing tensions among races and rider factions.
 6. The desired eventual narrative outcome is a unified rider order governing peace. This is a future goal, not an institution already established in the current era.
 
@@ -100,11 +100,11 @@ The World Design Framework requires persistent meaningful geography: places, not
 
 ## 10. Unresolved lore register
 
-- World and species origins; creation stories versus historical truth.
+- Earliest recorded civilizations, creation stories and competing beliefs; true origins remain deliberately unknown.
 - Dragon biology, reproduction, society, language, population and unbonded life.
 - Physical appearance, cultures, languages, beliefs and internal diversity of each people; especially Veyrin.
 - Discovery mechanism and first bonding individuals; reasons for delayed adoption.
-- Magic mechanics, costs, inheritance, institutions and consequences.
+- Magic mechanics, costs, inheritance, institutions and consequences; remaining bonding questions in section 13.
 - Historical chronology, conflicts, treaties, migrations and technology.
 - Political factions, governments, rider institutions, laws and current conflict triggers.
 - Geography, climate, resources, settlements, trade and borders.
@@ -119,6 +119,7 @@ Recovered conversation decisions (UTC timestamps, original full transcripts not 
 - 2026-05-25 21:40:19 — race names, lifespans, magic independent of bonding, innate magic prevalence and awakening.
 - 2026-05-25 21:59:17 — communication progression.
 - 2026-12-18 — starting town design direction and subsequent map brainstorming.
+- 2026-12-19 (local session) — explicit user choices on unknown origins, divinity, natural magic, ancestral rebonding, progressive agelessness, return to mortality, lost prehistory and session roadmap.
 
 Repository: Wsmith007/dragon-rider-rpg, main. Relevant documents reviewed in the current conversation:
 - docs/DOCUMENTATION_HIERARCHY.md — authority and supporting-document rules.
@@ -133,3 +134,52 @@ Additional recovered file excerpts: relationship_event_framework.md (relationshi
 ## 12. Repository maintenance
 
 Maintain this file at `docs/design/emberbound_world_bible.md`. Keep existing authoritative fiction and mechanics intact. Record future lore decisions with dates, status and sources; do not silently promote proposals to canon.
+
+## 13. Foundational worldbuilding — session 1 (December 19, 2026)
+
+### Established: origins and divinity
+True world and species origins lie beyond reliable records, including the knowledge of the oldest living Elves and dragons. Divine beings remain deliberately ambiguous; cultures have their own beliefs and apparent evidence, without a confirmed correct religion. Magic appears natural and exists independently of bonding. Earliest recorded civilizations need not occupy their species' original homelands.
+
+### Established: bonded longevity
+A rider's natural aging progressively slows as the bond deepens and can cease entirely with a sufficiently developed bond. Agelessness is not invulnerability. Do not equate this fictional process with a numerical gameplay statistic. Exact rates and whether all mortal races experience identical effects remain open.
+
+When a dragon dies, the surviving rider gradually resumes natural aging from their current physical condition, without retroactively accumulating missed years. Longer and deeper bonds delay the return to natural aging. Exact durations are unspecified.
+
+### Established: rebonding
+After a rider dies, a dragon cannot ordinarily bond again, for both magical and personal reasons. A prospective rider must be a direct descendant of the original rider. Every such descendant has potential, but actual magical compatibility requires the Spark. Closer relationship to the original rider increases the likelihood of the Spark; distant descendants retain potential. Emotional compatibility and willing acceptance are also required. The Spark may visibly manifest as magical energy at first meeting; exact manifestation is open.
+
+Each successful rebond adds a lasting ancestral magical connection without replacing earlier connections. The original rider remains the foundational bloodline. How later connections modify compatibility probabilities or magical power is open. Dragons remain autonomous, not inheritable property.
+
+Rebonding is uncommon even among Humans because bonded riders can live indefinitely. Intended relative patterns (not fixed frequencies): Humans most prevalent but uncommon; Elves exceptionally rare; Dwarves rare and possibly concentrated among royalty; Veyrin virtually unheard of. Cultural and magical explanations remain open.
+
+### Approved broad historical implications
+Elven natural agelessness and widespread innate magic gave them advantages before bonding. Human adoption introduced potentially ageless and magically empowered Humans, shifting the balance of power and contributing to later adoption by Dwarves and Veyrin. Riders can accumulate wealth, knowledge and influence over centuries, creating social divides and unusual succession practices. Some earliest riders may still live in the present era. These are general directions, not named events or characters.
+
+Working historical sequence (labels not official): Lost Prehistory → Age Before Riders → First Bond (Elves) → Human Awakening → Changing Balance → Expansion of Bonding (Dwarves and Veyrin) → Age of Rider Powers → Present Age. Dates and durations remain open.
+
+### Deferred questions
+- Whether a living pair can sever a bond.
+- Whether longevity operates identically across mortal races.
+- Whether a surviving rider can bond with another dragon.
+- Effects of accumulated ancestral connections on compatibility and power.
+- Exact Spark manifestation, magical costs and limits.
+- Dragon biology, reproduction, populations and pre-bond society.
+
+## 14. Worldbuilding roadmap
+
+Session 1 complete: foundational lore. Next: identities and earliest known civilizations of the four races, especially the Veyrin. Avoid treating any species as culturally uniform.
+
+1. Foundational lore — complete for this session; deferred questions retained.
+2. Four races — physical identity, early civilizations, values, cultures and internal diversity.
+3. Dragons before riders — habitats, society, reproduction and interspecies relationships.
+4. Magic — laws, abilities, limitations, education and interpretations.
+5. Historical timeline — ages, first riders, migrations, discoveries, conflicts and figures.
+6. Geography — landmasses, waterways, climate, resources and earliest known homelands.
+7. Nations and civilizations — governments, borders, cities, trade and settlements.
+8. Religion and mythology — competing beliefs, traditions and legends without resolving divinity.
+9. Rider institutions and factions — orders, laws, dynasties and political influence.
+10. Present world — conflicts, alliances, social conditions and threats.
+11. Narrative integration — player origins, characters, progression and outcomes.
+12. World atlas — map grounded in established history and geography.
+
+Roadmap is iterative: geography and history develop together; preliminary maps may be revised. Consolidate and commit approved lore at session boundaries rather than after each brainstorming message. Preserve existing design authority and implementation status.
