@@ -123,6 +123,8 @@ When a new pass ships, add a `project_checkpoint_<domain>_<pass>.md` at Level 2.
 
 ## Level 3 -- Supporting Design Documents
 
+**Lore reference:** [`emberbound_world_bible.md`](./design/emberbound_world_bible.md) is the central supporting reference for established fictional history and lore. Explicit user decisions and approved Area fiction retain authority; unverified drafts and open questions are not canon. Level 1 design constitutions and Level 2 live checkpoints retain their existing authority.
+
 High-level vision and cross-cutting design. **Not mechanical source of truth** unless no checkpoint exists.
 
 | Document | Role |
