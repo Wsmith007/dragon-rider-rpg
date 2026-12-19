@@ -1,5 +1,7 @@
 # Game Overview
 
+**Lore reference:** [`emberbound_world_bible.md`](./emberbound_world_bible.md) -- recovered fictional history and canon status; does not change implementation scope.
+
 **Vertical Slice design:** [`./vertical_slice_design_v1.md`](./vertical_slice_design_v1.md) -- scope, experience goals, slice pillars, and **enemy archetypes** (Scout / Raider / Brute).  
 **World / exploration constitution:** [`./world_design_framework.md`](./world_design_framework.md) -- persistent world, Area hierarchy, place-making standards. This document describes the **full game** vision; the slice intentionally defers politics, races, magic, and large-world systems until the core rider-dragon loop is proven. Exploration structure below is a high-level sketch -- **defer to the World Design Framework** for authoritative terminology and philosophy.
 
