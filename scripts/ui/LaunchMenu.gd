@@ -51,4 +51,5 @@ func _on_vertical_slice_pressed() -> void:
 
 
 func _on_cinderwatch_pressed() -> void:
-	PlaytestNavigation.change_scene(get_tree(), PlaytestNavigation.CINDERWATCH_RIDGE_SCENE, "LaunchMenu")
+	PlaytestNavigation.ridge_cache_claimed = false
+	PlaytestNavigation.change_scene(get_tree(), PlaytestNavigation.TOWN_SCENE, "LaunchMenu")

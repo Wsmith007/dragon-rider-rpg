@@ -50,8 +50,8 @@ func _configure_encounters() -> void:
 		$Encounters/WaystationHold,
 		"Waystation Hold",
 		[
-			{"archetype": VerticalSliceArchetypePresets.Archetype.RAIDER, "offset": Vector2(-50, -10)},
-			{"archetype": VerticalSliceArchetypePresets.Archetype.RAIDER, "offset": Vector2(55, 20)},
+			{"archetype": VerticalSliceArchetypePresets.Archetype.RAIDER, "offset": Vector2(-28, -9)},
+			{"archetype": VerticalSliceArchetypePresets.Archetype.RAIDER, "offset": Vector2(56, 5)},
 		],
 	)
 	# Old Watch Gate -- Brute guarding the fortified pinch
@@ -139,12 +139,16 @@ func _bind_dragon_staging_areas() -> void:
 		_on_outlook_entered
 	)
 
-	_add_staging_trigger(
-		staging,
-		"SecondWatchExit",
+	_add_staging_trigger(staging, "SecondWatchExit",
 		Rect2(CinderwatchGrayboxGeometry.EXIT - Vector2(18, 13), Vector2(36, 26)),
-		_on_exit_entered
-	)
+		_on_area_exit.bind(PlaytestNavigation.SECOND_WATCH_SCENE, Vector2(-340, 114)))
+	_add_staging_trigger(staging, "TownExit", Rect2(-1175, -14, 30, 78),
+		_on_area_exit.bind(PlaytestNavigation.TOWN_SCENE, Vector2(352, 70)))
+	_add_staging_trigger(staging, "HiddenCache", Rect2(-1145, -505, 82, 60), _on_cache_entered)
+	_add_staging_trigger(staging, "WatchtowerStair", Rect2(211, -143, 38, 48),
+		_on_tower_stair.bind(Vector2(187, -243), "Ashroad Watch · upper landing"))
+	_add_staging_trigger(staging, "WatchtowerDescent", Rect2(226, -254, 27, 29),
+		_on_tower_stair.bind(Vector2(223, -66), "Ashroad Watch · ridge road"))
 
 
 func _add_staging_trigger(parent: Node2D, trigger_name: String, rect: Rect2, callback: Callable) -> void:
@@ -215,22 +219,32 @@ func _on_outlook_entered(body: Node2D) -> void:
 	print("CINDERWATCH | Ridge Outlook reached")
 
 
-func _on_exit_entered(body: Node2D) -> void:
+func _on_area_exit(body: Node2D, destination: String, arrival: Vector2) -> void:
 	if not body.is_in_group("player") or _leaving:
 		return
 	_leaving = true
-	_change_to_second_watch.call_deferred()
+	_travel.call_deferred(destination, arrival)
 
 
-func _change_to_second_watch() -> void:
-	var audio := get_node_or_null("/root/GameAudio") as GameAudioService
-	if audio != null:
-		audio.unbind_game_root()
-	if not PlaytestNavigation.change_scene(get_tree(), PlaytestNavigation.SECOND_WATCH_SCENE, "Cinderwatch exit"):
+func _travel(destination: String, arrival: Vector2) -> void:
+	if not PlaytestNavigation.travel(get_tree(), destination, arrival):
 		_leaving = false
-		if audio != null:
-			audio.bind_game_root(self)
-		_show_moment("The path to Second Watch could not be loaded.")
+		_show_moment("The path could not be loaded.")
+
+
+func _on_cache_entered(body: Node2D) -> void:
+	if not body.is_in_group("player") or PlaytestNavigation.ridge_cache_claimed:
+		return
+	PlaytestNavigation.ridge_cache_claimed = true
+	_geometry.queue_redraw()
+	_show_moment("Cache recovered: the surveyor’s brass compass.")
+
+
+func _on_tower_stair(body: Node2D, landing: Vector2, label: String) -> void:
+	if not body.is_in_group("player"):
+		return
+	body.set_deferred("global_position", landing)
+	_announce_area(label)
 
 
 func _stage_dragon_wait(position: Vector2, seconds: float) -> void:

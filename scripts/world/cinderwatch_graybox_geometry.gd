@@ -3,6 +3,8 @@ class_name CinderwatchGrayboxGeometry
 ## Cinderwatch Ridge terrain, landmarks, and collision.
 
 
+const WaterShader := preload("res://scripts/visual/ridge_water.gdshader")
+
 const WALL_T := 22.0
 const CLIFF := Color(0.22, 0.20, 0.18, 0.96)
 const CLIFF_LIP := Color(0.30, 0.28, 0.24, 0.95)
@@ -104,6 +106,44 @@ func _ready() -> void:
 		_add_body(rect)
 	queue_redraw()
 
+	_install_water()
+	_install_foliage()
+
+
+func _install_foliage() -> void:
+	var foliage := preload("res://scripts/visual/ridge_foliage.gd").new()
+	foliage.z_as_relative = false
+	foliage.z_index = 1
+	add_child(foliage)
+
+
+func _install_water() -> void:
+	var basin := PackedVector2Array()
+	for index in range(42):
+		basin.append(CISTERN + Vector2.from_angle(index * TAU / 42.0) * Vector2(67, 35))
+	_add_water(basin)
+	var west := PackedVector2Array()
+	var east := PackedVector2Array()
+	for index in range(GULLY_WEST.size()):
+		var left: Vector2 = GULLY_WEST[index]
+		var right: Vector2 = GULLY_EAST[index]
+		var center := left.lerp(right, 0.53 + sin(index * 1.6) * 0.13)
+		var width := minf(left.distance_to(right) * 0.21, 26.0)
+		west.append(center - Vector2(width * 0.5, 0))
+		east.append(center + Vector2(width * 0.5, 0))
+	east.reverse()
+	west.append_array(east)
+	_add_water(west)
+
+
+func _add_water(shape: PackedVector2Array) -> void:
+	var water := Polygon2D.new()
+	water.polygon = shape
+	var material := ShaderMaterial.new()
+	material.shader = WaterShader
+	water.material = material
+	add_child(water)
+
 
 func _build_walls() -> Array[Rect2]:
 	var w: Array[Rect2] = []
@@ -123,7 +163,12 @@ func _build_walls() -> Array[Rect2]:
 
 	# The ravine cuts through the low road and cliffs. The old survey track
 	# climbs around its head through terraces formerly used by bridge crews.
-	w.append(Rect2(-1200, -1100, 240, 820))
+	w.append(Rect2(-1200, -1100, 240, 557))
+	w.append(Rect2(-1200, -543, 41, 265))
+	w.append(Rect2(-1056, -543, 96, 266))
+	w.append(Rect2(-261, -94, 24, 194))
+	w.append(Rect2(-367, -105, 123, 22))
+	w.append(Rect2(-365, 89, 128, 23))
 	w.append(Rect2(-960, -1100, 125, 690))
 	w.append(Rect2(-835, -1100, 445, 281))
 	w.append(Rect2(-390, -1100, 455, 271))
@@ -147,12 +192,13 @@ func _build_walls() -> Array[Rect2]:
 	w.append(Rect2(GROVE_SE1, GROVE_Y1 - t, GROVE_X1 - GROVE_SE1, t))
 
 	# Watch knoll -- set back from road so silhouette reads without pinching travel
-	w.append(Rect2(WATCH_X - 35.0, ROAD_N - 55.0, 150.0, 22.0))
+	w.append(Rect2(WATCH_X - 35.0, ROAD_N - 55.0, 107.0, 22.0))
 	w.append(Rect2(WATCH_X, WATCH_Y, WATCH_W, WATCH_H))
 	w.append(Rect2(WATCH_X - 8.0, WATCH_Y - 14.0, WATCH_W + 28.0, 14.0))
 
 	# North highland continues unevenly toward outlook
-	w.append(Rect2(320.0, ROAD_N - t - 40.0, 180.0, t))
+	w.append(Rect2(318, -143, 46, 39))
+	w.append(Rect2(496, -142, 72, 38))
 	w.append(Rect2(540.0, ROAD_N - t - 22.0, 70.0, t))
 	w.append(Rect2(700.0, ROAD_N - t - 50.0, 180.0, t))
 	w.append(Rect2(980.0, ROAD_N - t - 60.0, 280.0, t))
@@ -229,10 +275,10 @@ func _add_cliff_collision(points: PackedVector2Array) -> void:
 func _build_scavenger() -> Array[Rect2]:
 	# Crude wood unlike watch stone -- occupation of Hold only
 	return [
-		Rect2(340.0, -62.0, 14.0, 46.0),
-		Rect2(410.0, 43.0, 48.0, 12.0),
-		Rect2(500.0, -59.0, 16.0, 40.0),
-		Rect2(480.0, 54.0, 30.0, 10.0),
+		Rect2(334, -65, 14, 28),
+		Rect2(382, 74, 35, 10),
+		Rect2(524, -59, 20, 24),
+		Rect2(537, 60, 33, 12),
 	]
 
 
@@ -288,6 +334,7 @@ func _draw() -> void:
 	_draw_landmarks()
 	_draw_structure_details()
 	_draw_survey_ruins()
+	_draw_cache_sites()
 	# No zone name plates, no START/END markers, no route polylines
 
 
@@ -471,12 +518,6 @@ func _draw_ravine() -> void:
 
 func _draw_grove_floor() -> void:
 	draw_rect(Rect2(GROVE_X0, GROVE_Y0, GROVE_X1 - GROVE_X0, GROVE_Y1 - GROVE_Y0), GROVE, true)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 307
-	for index in range(38):
-		var point := Vector2(rng.randf_range(-42, 290), rng.randf_range(-463, -330))
-		draw_circle(point + Vector2(6, 8), 19, Color(0.06, 0.12, 0.10, 0.6))
-		draw_circle(point, rng.randf_range(8, 18), Color("#35493a"))
 	# Cold hearth ring
 	draw_circle(Vector2(120.0, -280.0), 22.0, Color(0.18, 0.16, 0.12, 0.7))
 	draw_circle(Vector2(120.0, -280.0), 10.0, Color(0.12, 0.11, 0.09, 0.8))
@@ -533,14 +574,6 @@ func _draw_survey_ruins() -> void:
 		draw_arc(site, 23, -PI * 0.86, PI * 0.69, 14, Color("#94836e"), 5, true)
 		draw_arc(site, 17, -PI * 0.86, PI * 0.69, 14, Color("#675c56"), 2, true)
 		draw_rect(Rect2(site - Vector2(5, 5), Vector2(10, 10)), Color("#584734"))
-	for grove in [Vector2(-840, -365), Vector2(-908, -534), Vector2(-687, -680),
-			Vector2(-321, -768), Vector2(-183, -515), Vector2(2070, 435), Vector2(2410, 424),
-			Vector2(2607, 457), Vector2(2783, 448)]:
-		for index in range(5):
-			var point: Vector2 = grove + Vector2.from_angle(index * 2.399) * (6.0 + index * 9.0)
-			draw_circle(point + Vector2(6, 6), 15.0, Color(0.11, 0.10, 0.14, 0.43), true)
-			draw_circle(point, 12.0, Color("#3d4b3d"), true)
-			draw_circle(point - Vector2(2, 3), 7.0, Color("#5c664a"), true)
 
 
 func _draw_structure_details() -> void:
@@ -548,11 +581,6 @@ func _draw_structure_details() -> void:
 		draw_arc(center, 23, PI, TAU, 16, Color("#a98b72"), 7, true)
 		draw_circle(center + Vector2(0, 9), 14, Color("#27202a"))
 		draw_circle(center + Vector2(0, 9), 4, Color("#c36941"))
-	for center in [Vector2(352, -16), Vector2(461, 59), Vector2(838, -69), Vector2(1353, -159),
-			Vector2(2214, 74), Vector2(2683, 119), Vector2(3024, -367)]:
-		draw_line(center, center + Vector2(0, -22), Color("#33282a"), 3, true)
-		draw_colored_polygon(PackedVector2Array([center + Vector2(0, -22), center + Vector2(17, -19),
-			center + Vector2(12, -10), center + Vector2(0, -12)]), Color("#a45d43"))
 
 
 func _draw_outlook_haze() -> void:
@@ -572,38 +600,69 @@ func _draw_outlook_haze() -> void:
 
 
 func _draw_landmarks() -> void:
-	# Ashroad Watch -- tall knoll tower, sealed upper ledge
-	draw_rect(Rect2(WATCH_X, WATCH_Y, WATCH_W, WATCH_H), WATCH_STONE, true)
-	draw_rect(Rect2(WATCH_X + 12.0, WATCH_Y + 30.0, 16.0, 36.0), Color(0.12, 0.11, 0.10, 1.0), true)
-	draw_rect(Rect2(WATCH_X - 8.0, WATCH_Y - 14.0, WATCH_W + 28.0, 14.0), Color(0.45, 0.42, 0.36, 1.0), true)
-	draw_circle(Vector2(WATCH_X + 14.0, WATCH_Y + 12.0), 5.0, Color(0.25, 0.23, 0.20, 1.0))
-	draw_circle(Vector2(WATCH_X + 40.0, WATCH_Y + 18.0), 5.0, Color(0.25, 0.23, 0.20, 1.0))
-	draw_string(
-		ThemeDB.fallback_font,
-		Vector2(WATCH_X - 20.0, WATCH_Y - 28.0),
-		"Ashroad Watch",
-		HORIZONTAL_ALIGNMENT_LEFT,
-		-1,
-		12,
-		Color(0.95, 0.88, 0.68, 0.92)
-	)
-	draw_string(
-		ThemeDB.fallback_font,
-		Vector2(WATCH_X + WATCH_W + 6.0, WATCH_Y - 6.0),
-		"sealed ledge",
-		HORIZONTAL_ALIGNMENT_LEFT,
-		-1,
-		10,
-		Color(0.78, 0.72, 0.52, 0.7)
-	)
+	# Batter walls, arched entrance, and exposed stair on the courtyard side.
+	var stone := Color("#908071")
+	draw_colored_polygon(PackedVector2Array([Vector2(128,-220),Vector2(188,-220),
+		Vector2(198,-73),Vector2(120,-73)]), Color("#4e4547"))
+	for row in range(11):
+		var y := -211.0 + row * 12.0
+		for column in range(4):
+			var x := 127.0 + column * 15.0 + (row % 2) * 5.0
+			draw_rect(Rect2(x, y, 13, 10), stone.darkened(0.15 + (row * 3 + column) % 7 * 0.045))
+	for y in [-176.0, -147.0, -118.0]:
+		draw_rect(Rect2(153, y, 6, 14), Color("#2c2730"))
+		draw_line(Vector2(152, y + 15), Vector2(160, y + 15), stone.lightened(0.25), 2, true)
+	draw_rect(Rect2(146,-104,24,31), Color("#2c2528"))
+	draw_arc(Vector2(158,-104), 12, PI, TAU, 15, stone.lightened(0.2), 4, true)
+	draw_rect(Rect2(107,-277,138,54), Color("#6c6058"))
+	for column in range(8):
+		draw_rect(Rect2(107 + column * 18,-283,11,13), stone.lightened(0.12))
+	for x in [106.0, 243.0]:
+		draw_line(Vector2(x,-277), Vector2(x,-224), stone.lightened(0.08), 4, true)
+	for step in range(10):
+		draw_rect(Rect2(207,-135 + step * 4,33,3), stone.lightened(step * 0.025))
+	for step in range(5):
+		draw_rect(Rect2(203,-235 + step * 3,28,2), stone.lightened(0.2))
+	draw_string(ThemeDB.fallback_font, Vector2(198, -78), "Watch stair", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#e7ca9c"))
 
-	# Ember-scar stone
-	draw_circle(EMBER_STONE, 15.0, Color(0.55, 0.28, 0.16, 0.95))
-	draw_circle(EMBER_STONE, 7.0, Color(0.78, 0.38, 0.18, 0.9))
+	var rock := EMBER_STONE
+	draw_colored_polygon(PackedVector2Array([rock + Vector2(-16,8), rock + Vector2(-12,-8),
+		rock + Vector2(-3,-18), rock + Vector2(13,-11),rock + Vector2(15,7),
+		rock + Vector2(1,14)]), Color("#786353"))
+	draw_polyline(PackedVector2Array([rock + Vector2(-9,2),rock + Vector2(3,-7),
+		rock + Vector2(-1,3),rock + Vector2(8,8)]), Color("#d78750"), 2.5, true)
+	_draw_hold_props()
 
-	# Hold occupation marks
-	draw_rect(Rect2(390, -15, 34, 11), Color(0.42, 0.30, 0.20, 0.85), true)
-	draw_rect(Rect2(455, 28, 26, 9), Color(0.38, 0.28, 0.18, 0.8), true)
+
+func _draw_hold_props() -> void:
+	for center in [Vector2(378,-65), Vector2(552,37)]:
+		draw_colored_polygon(PackedVector2Array([center + Vector2(-23,13), center + Vector2(-10,-18),
+			center + Vector2(18,-17),center + Vector2(29,14)]), Color("#7d5543"))
+		draw_line(center + Vector2(-10,-18), center + Vector2(-7,13), Color("#bc906c"), 2, true)
+		draw_colored_polygon(PackedVector2Array([center + Vector2(-7,13), center + Vector2(4,-7),
+			center + Vector2(16,14)]), Color("#45352e"))
+	for point in [Vector2(378,69),Vector2(397,66),Vector2(548,57)]:
+		_draw_chest(point, false)
+	draw_string(ThemeDB.fallback_font, Vector2(-1175, 79), "Ashford road", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#e7ca9c"))
+
+
+func _draw_cache_sites() -> void:
+	_draw_trail(PackedVector2Array([Vector2(-1110,-241),Vector2(-1118,-309),
+		Vector2(-1100,-375),Vector2(-1108,-457)]), 22, Color("#5a5744"))
+	_draw_chest(Vector2(-1108,-479), PlaytestNavigation.ridge_cache_claimed)
+	_draw_chest(Vector2(-331,13), false)
+	draw_line(Vector2(-355,-68),Vector2(-278,-74),Color("#a68d73"),3,true)
+	draw_line(Vector2(-355,66),Vector2(-278,73),Color("#a68d73"),3,true)
+
+
+func _draw_chest(point: Vector2, opened: bool) -> void:
+	var base := Rect2(point - Vector2(13,8),Vector2(26,16))
+	draw_rect(base.grow(2),Color("#332921"))
+	draw_rect(base,Color("#815638"))
+	draw_rect(Rect2(base.position, Vector2(base.size.x, 5)),Color("#a57a4e") if not opened else Color("#32291f"))
+	for band in [-7.0, 6.0]:
+		draw_line(point + Vector2(band,-8),point + Vector2(band,7),Color("#c9a46b"),2,true)
+	draw_rect(Rect2(point + Vector2(-2,-2),Vector2(4,5)),Color("#e2c495"))
 
 
 func get_ember_stone_position() -> Vector2:

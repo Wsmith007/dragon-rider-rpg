@@ -16,7 +16,15 @@ func _ready() -> void:
 func _wire_when_ready() -> void:
 	var game := game_scene.instantiate() as Node2D
 	get_game_viewport().add_child(game)
+	_apply_arrival(game)
 	_wire_game_scene(game)
+
+
+func _apply_arrival(game: Node2D) -> void:
+	var arrival: Variant = PlaytestNavigation.take_arrival()
+	if arrival is Vector2:
+		game.get_node("Entities/Player").position = arrival
+		game.get_node("Entities/Dragon").position = arrival + Vector2(-30, 24)
 
 
 func _wire_game_scene(game_root: Node2D) -> void:

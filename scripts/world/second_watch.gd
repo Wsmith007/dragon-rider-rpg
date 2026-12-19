@@ -10,6 +10,7 @@ const WALLS := [
 ]
 
 var _reached_beacon := false
+var _returning := false
 
 
 func _ready() -> void:
@@ -33,6 +34,17 @@ func _ready() -> void:
 	arrival.add_child(sensor)
 	add_child(arrival)
 	arrival.body_entered.connect(_on_beacon_entered)
+	var exit := Area2D.new()
+	var exit_shape := CollisionShape2D.new()
+	var exit_box := RectangleShape2D.new()
+	exit_box.size = Vector2(42, 94)
+	exit.position = Vector2(-425, 150)
+	exit.collision_layer = 0
+	exit_shape.shape = exit_box
+	exit.add_child(exit_shape)
+	add_child(exit)
+	exit.body_entered.connect(_on_ridge_exit)
+
 	$UI/PlayerFeedbackUI.announce_area.call_deferred("Second Watch")
 	$UI/PlayerFeedbackUI.show_toast.call_deferred("Follow the lantern path to the watchfire.")
 
@@ -42,6 +54,17 @@ func _on_beacon_entered(body: Node2D) -> void:
 		return
 	_reached_beacon = true
 	$UI/PlayerFeedbackUI.show_toast("The watchfire still burns. The road beyond lies quiet.")
+
+
+func _on_ridge_exit(body: Node2D) -> void:
+	if body.is_in_group("player") and not _returning:
+		_returning = true
+		_return_to_ridge.call_deferred()
+
+
+func _return_to_ridge() -> void:
+	if not PlaytestNavigation.travel(get_tree(), PlaytestNavigation.CINDERWATCH_RIDGE_SCENE, Vector2(3240, -185)):
+		_returning = false
 
 
 func _draw() -> void:
@@ -55,6 +78,7 @@ func _draw() -> void:
 		Vector2(-13, 12), Vector2(142, -41), BEACON,
 	])
 	draw_polyline(path, Color("#7b6d55"), 43, true)
+	draw_string(ThemeDB.fallback_font, Vector2(-452, 210), "Cinderwatch Ridge", HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#e2cda3"))
 	for wall in WALLS:
 		draw_rect(wall, Color("#36353b"))
 		draw_line(wall.position, Vector2(wall.end.x, wall.position.y), Color("#796a5a"), 3, true)

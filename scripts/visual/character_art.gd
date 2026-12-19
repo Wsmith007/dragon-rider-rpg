@@ -64,8 +64,10 @@ func _draw_humanoid() -> void:
 	var cloak := Color("#9d473b")
 	var armor := Color("#54647a")
 	var shoulders := 12.0
+	var enemy_kind := -1
 	if role == Role.ENEMY:
-		match int(_actor.get_meta("slice_archetype", VerticalSliceArchetypePresets.Archetype.RAIDER)):
+		enemy_kind = int(_actor.get_meta("slice_archetype", VerticalSliceArchetypePresets.Archetype.RAIDER))
+		match enemy_kind:
 			VerticalSliceArchetypePresets.Archetype.SCOUT:
 				cloak = Color("#61734e")
 				armor = Color("#696742")
@@ -87,10 +89,16 @@ func _draw_humanoid() -> void:
 		_limb(Vector2(side * 6, 4), boot, LEATHER, 6)
 		_limb(boot, boot + Vector2(0, -4), STEEL.darkened(0.35), 4)
 	var sweep := sin(_elapsed * 4.0) * (1.5 + _stride * 2.3)
-	_plate([Vector2(-shoulders, -3), Vector2(shoulders, -3), Vector2(shoulders + sweep, 16),
-		Vector2(sweep + 4, 21), Vector2(sweep - 2, 16), Vector2(sweep - 11, 20)], cloak)
-	draw_polyline(PackedVector2Array([Vector2(-9, 1), Vector2(sweep - 6, 14), Vector2(sweep - 2, 16)]),
-		cloak.lightened(0.25), 1.3, true)
+	if role == Role.RIDER:
+		_plate([Vector2(-shoulders, -3), Vector2(shoulders, -3), Vector2(shoulders + sweep, 16),
+			Vector2(sweep + 4, 21), Vector2(sweep - 2, 16), Vector2(sweep - 11, 20)], cloak)
+		draw_polyline(PackedVector2Array([Vector2(-9, 1), Vector2(sweep - 6, 14), Vector2(sweep - 2, 16)]),
+			cloak.lightened(0.25), 1.3, true)
+	elif enemy_kind == VerticalSliceArchetypePresets.Archetype.SCOUT:
+		_plate([Vector2(-8,-5),Vector2(5,-6),Vector2(10,5),Vector2(1,12),Vector2(-10,6)], cloak)
+	else:
+		_plate([Vector2(-shoulders,-3),Vector2(shoulders,-3),Vector2(shoulders-3,10),
+			Vector2(-shoulders+3,10)], LEATHER)
 	for side in [-1.0, 1.0]:
 		var shoulder := Vector2(side * shoulders, lean - 3)
 		var hand := Vector2(side * (shoulders + 1), lean + 5 - side * step * 0.48 - _pose * 3)
@@ -105,12 +113,30 @@ func _draw_humanoid() -> void:
 	draw_rect(Rect2(-1.6, lean + 4.7, 3.2, 2.6), BRASS)
 	draw_line(Vector2(-6, lean - 4), Vector2(5, lean + 6), LEATHER.lightened(0.35), 1.9, true)
 	var head := Vector2(0, lean - 8)
-	_oval(head, Vector2(7.5, 8.5), INK)
-	_oval(head + Vector2(0, -0.5), Vector2(6, 7), cloak.darkened(0.4))
-	_plate([head + Vector2(-5, 0), head + Vector2(-3, -6), head + Vector2(3, -6),
-		head + Vector2(5, 0), head + Vector2(0, 3)], armor.lightened(0.30))
-	draw_line(head + Vector2(-3.6, -2.5), head + Vector2(3.6, -2.5), INK, 2, true)
-	draw_line(head + Vector2(0, -6), head + Vector2(0, 0), BRASS, 1, true)
+	if role == Role.RIDER:
+		_oval(head, Vector2(7.5, 8.5), INK)
+		_oval(head + Vector2(0, -0.5), Vector2(6, 7), cloak.darkened(0.4))
+		_plate([head + Vector2(-5, 0), head + Vector2(-3, -6), head + Vector2(3, -6),
+			head + Vector2(5, 0), head + Vector2(0, 3)], armor.lightened(0.30))
+		draw_line(head + Vector2(-3.6, -2.5), head + Vector2(3.6, -2.5), INK, 2, true)
+		draw_line(head + Vector2(0, -6), head + Vector2(0, 0), BRASS, 1, true)
+	elif enemy_kind == VerticalSliceArchetypePresets.Archetype.SCOUT:
+		_plate([head + Vector2(-8,4),head + Vector2(-5,-7),head + Vector2(1,-10),
+			head + Vector2(6,-5),head + Vector2(7,5),head + Vector2(0,8)], Color("#58684a"))
+		draw_line(head + Vector2(-4,-3),head + Vector2(4,-3),INK,3,true)
+		draw_line(head + Vector2(-4,-1),head + Vector2(4,-1),Color("#a29a68"),1,true)
+	elif enemy_kind == VerticalSliceArchetypePresets.Archetype.RAIDER:
+		_oval(head,Vector2(6.6,8.1),INK)
+		_oval(head + Vector2(0,-2),Vector2(5.4,5.8),Color("#be876b"))
+		draw_line(head + Vector2(-5,0),head + Vector2(5,0),Color("#e1b268"),3,true)
+		draw_line(head + Vector2(5,0),head + Vector2(9,4),Color("#e1b268"),2,true)
+	else:
+		_plate([head + Vector2(-9,3),head + Vector2(-8,-7),head + Vector2(8,-7),
+			head + Vector2(9,3),head + Vector2(6,7),head + Vector2(-6,7)],Color("#8b7775"))
+		for side in [-1.0,1.0]:
+			_plate([head + Vector2(side*6,-4),head + Vector2(side*13,-11),
+				head + Vector2(side*11,0)],Color("#cfb08c"))
+		draw_line(head + Vector2(-6,-3),head + Vector2(6,-3),INK,2.3,true)
 
 
 func _draw_dragon() -> void:

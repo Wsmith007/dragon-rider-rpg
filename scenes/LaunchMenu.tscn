@@ -97,7 +97,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 83)
 layout_mode = 2
 theme_override_styles/normal = SubResource("Primary")
-text = "Enter Cinderwatch Ridge"
+text = "Begin at Ashford"
 alignment = 0
 
 [node name="VerticalSliceButton" type="Button" parent="MenuPanel"]

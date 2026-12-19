@@ -9,8 +9,8 @@ enum Archetype { SCOUT, RAIDER, BRUTE }
 const PRESETS: Dictionary = {
 	Archetype.SCOUT: {
 		"max_health": 24.0,
-		"chase_speed": 235.0,
-		"engage_reposition_speed": 105.0,
+		"chase_speed": 145.0,
+		"engage_reposition_speed": 72.0,
 		"attack_range": 36.0,
 		"attack_damage": 6.0,
 		"attack_cooldown": 0.62,
@@ -21,7 +21,7 @@ const PRESETS: Dictionary = {
 		"player_hit_knockback": 0.0,
 		"player_hit_stagger": 0.0,
 		"disengage_duration": 0.28,
-		"disengage_speed": 175.0,
+		"disengage_speed": 112.0,
 		"circle_bias": 0.0,
 		"post_attack_recovery": 0.0,
 		"post_attack_cooldown_bonus": 0.0,
@@ -34,8 +34,8 @@ const PRESETS: Dictionary = {
 	},
 	Archetype.RAIDER: {
 		"max_health": 40.0,
-		"chase_speed": 108.0,
-		"engage_reposition_speed": 50.0,
+		"chase_speed": 88.0,
+		"engage_reposition_speed": 42.0,
 		"attack_range": 36.0,
 		"attack_damage": 10.0,
 		"attack_cooldown": 1.0,
