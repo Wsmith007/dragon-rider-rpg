@@ -8,7 +8,31 @@ const TEST_WORLD_SCENE := "res://scenes/world/TestWorld.tscn"
 const VERTICAL_SLICE_SCENE := "res://scenes/world/VerticalSlice_Level_P1.tscn"
 const CINDERWATCH_RIDGE_SCENE := "res://scenes/world/Cinderwatch_Ridge.tscn"
 
+const TOWN_SCENE := "res://scenes/world/AshfordTown.tscn"
+const SECOND_WATCH_SCENE := "res://scenes/world/SecondWatch.tscn"
+
 const RETURN_MENU_ACTION := &"playtest_return_menu"
+
+
+static var _arrival: Variant = null
+static var ridge_cache_claimed := false
+
+
+static func travel(tree: SceneTree, scene_path: String, arrival: Vector2) -> bool:
+	_arrival = arrival
+	if not change_scene(tree, scene_path, "Area travel"):
+		_arrival = null
+		return false
+	var audio := tree.root.get_node_or_null("GameAudio") as GameAudioService
+	if audio != null:
+		audio.unbind_game_root()
+	return true
+
+
+static func take_arrival() -> Variant:
+	var arrival: Variant = _arrival
+	_arrival = null
+	return arrival
 
 
 static func change_scene(tree: SceneTree, scene_path: String, log_prefix: String = "PlaytestNavigation") -> bool:

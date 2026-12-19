@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/camera_follow.gd" id="2_camera"]
+[ext_resource type="PackedScene" uid="uid://bplayer001" path="res://scenes/player/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://bdragon001" path="res://scenes/dragon/Dragon.tscn" id="4_dragon"]
+[ext_resource type="PackedScene" uid="uid://bplayerhud01" path="res://scenes/ui/PlayerHud.tscn" id="8_player_hud"]
+[ext_resource type="PackedScene" uid="uid://bcriticalhealth01" path="res://scenes/ui/CriticalHealthFeedback.tscn" id="8b_critical_health"]
+[ext_resource type="Script" path="res://scripts/ui/bond_test_controls.gd" id="9_bond_test_controls"]
+[ext_resource type="Script" path="res://scripts/ui/health_debug_controls.gd" id="11_health_debug"]
+[ext_resource type="Script" path="res://scripts/world/enemy_spawn_debug.gd" id="12_enemy_spawn"]
+[ext_resource type="PackedScene" uid="uid://benemyindicators" path="res://scenes/ui/EnemyOffscreenIndicators.tscn" id="13_enemy_indicators"]
+[ext_resource type="PackedScene" uid="uid://bplayerfeedbackui" path="res://scenes/ui/PlayerFeedbackUI.tscn" id="14_player_feedback"]
+[ext_resource type="Script" path="res://scripts/world/second_watch.gd" id="1_second"]
+
+[node name="SecondWatchGame" type="Node2D"]
+script = ExtResource("1_second")
+
+[node name="Entities" type="Node2D" parent="."]
+
+[node name="Player" parent="Entities" instance=ExtResource("3_player")]
+position = Vector2(-340, 114)
+
+[node name="Dragon" parent="Entities" instance=ExtResource("4_dragon")]
+position = Vector2(-387, 132)
+
+[node name="Enemies" type="Node2D" parent="Entities"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.6, 1.6)
+script = ExtResource("2_camera")
+
+[node name="CriticalHealthFeedback" parent="." instance=ExtResource("8b_critical_health")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="PlayerHud" parent="UI" instance=ExtResource("8_player_hud")]
+
+[node name="BondTestControls" type="Node" parent="UI"]
+script = ExtResource("9_bond_test_controls")
+
+[node name="HealthDebugControls" type="Node" parent="UI"]
+script = ExtResource("11_health_debug")
+
+[node name="EnemySpawnDebug" type="Node" parent="UI"]
+script = ExtResource("12_enemy_spawn")
+
+[node name="EnemyOffscreenIndicators" parent="UI" instance=ExtResource("13_enemy_indicators")]
+
+[node name="PlayerFeedbackUI" parent="UI" instance=ExtResource("14_player_feedback")]

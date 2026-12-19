@@ -68,6 +68,7 @@ docs/
 | Audio system | [`checkpoints/project_checkpoint_audio_feedback_pass1.md`](./checkpoints/project_checkpoint_audio_feedback_pass1.md) |
 | Slice level layout (combat sandbox) | [`level/vertical_slice_level_p1.md`](./level/vertical_slice_level_p1.md) |
 | Cinderwatch Ridge graybox (validation) | [`level/cinderwatch_ridge.md`](./level/cinderwatch_ridge.md) + [`checkpoints/project_checkpoint_cinderwatch_graybox_pass1.md`](./checkpoints/project_checkpoint_cinderwatch_graybox_pass1.md) |
+| Ashford starting town | [`level/ashford_town.md`](./level/ashford_town.md) + [`checkpoints/project_checkpoint_ashford_town_pass1.md`](./checkpoints/project_checkpoint_ashford_town_pass1.md) |
 | Combat pass journal | [`notes/combat_feel_notes.md`](./notes/combat_feel_notes.md) |
 | Playtest observations | [`notes/playtest_observation_log.md`](./notes/playtest_observation_log.md) |
 

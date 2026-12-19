@@ -5,6 +5,8 @@ extends RefCounted
 ## VisualPivot local space: -Y = forward, +X = right, +Y = back/down.
 
 
+const WeaponArt := preload("res://scripts/visual/weapon_art.gd")
+
 static func get_style(profile_id: WeaponProfilePrototype.Id) -> Dictionary:
 	match int(profile_id):
 		WeaponProfilePrototype.Id.DAGGER:
@@ -19,11 +21,7 @@ static func get_style(profile_id: WeaponProfilePrototype.Id) -> Dictionary:
 
 static func _dagger_style() -> Dictionary:
 	return {
-		"blade_color": Color(0.92, 0.95, 1.0, 1.0),
-		"blade_polygon": PackedVector2Array([
-			Vector2(-2.0, 3.0), Vector2(2.0, 3.0),
-			Vector2(1.2, -12.0), Vector2(-1.2, -12.0),
-		]),
+		"form": WeaponArt.Form.DAGGER,
 		"blade_scale": Vector2.ONE,
 		"rest_offset": Vector2(11.0, -2.0),
 		"rest_angle_deg": 0.0,
@@ -43,11 +41,7 @@ static func _dagger_style() -> Dictionary:
 
 static func _sword_style() -> Dictionary:
 	return {
-		"blade_color": Color(0.92, 0.94, 0.98, 1.0),
-		"blade_polygon": PackedVector2Array([
-			Vector2(-3.0, 4.0), Vector2(3.0, 4.0),
-			Vector2(2.2, -24.0), Vector2(-2.2, -24.0),
-		]),
+		"form": WeaponArt.Form.SWORD,
 		"blade_scale": Vector2.ONE,
 		"rest_offset": Vector2(12.0, -2.0),
 		"rest_angle_deg": 0.0,
@@ -66,13 +60,8 @@ static func _sword_style() -> Dictionary:
 
 
 static func _polearm_style() -> Dictionary:
-	# Convex trapezoid only — self-intersecting 6-point tip flanges failed to render.
 	return {
-		"blade_color": Color(1.0, 0.9, 0.42, 1.0),
-		"blade_polygon": PackedVector2Array([
-			Vector2(-5.0, 6.0), Vector2(5.0, 6.0),
-			Vector2(3.5, -32.0), Vector2(-3.5, -32.0),
-		]),
+		"form": WeaponArt.Form.POLEARM,
 		"blade_scale": Vector2(1.15, 1.1),
 		"rest_offset": Vector2(13.0, -1.0),
 		"rest_angle_deg": 0.0,

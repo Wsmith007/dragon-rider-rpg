@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/Cinderwatch_Ridge.tscn" id="1_shell"]
+[ext_resource type="PackedScene" path="res://scenes/world/AshfordTownGame.tscn" id="2_game"]
+
+[node name="AshfordTown" instance=ExtResource("1_shell")]
+game_scene = ExtResource("2_game")

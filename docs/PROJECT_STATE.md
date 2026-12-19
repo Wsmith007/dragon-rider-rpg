@@ -5,8 +5,8 @@
 | | |
 |--|--|
 | **Engine** | Godot 4.6 - GDScript |
-| **Playtest** | `TestWorld.tscn` (systems) - `VerticalSlice_Level_P1.tscn` (combat sandbox) - `Cinderwatch_Ridge.tscn` (exploration graybox -- **not approved**) |
-| **Last updated** | 2026-07-26 (Cinderwatch Graybox Pass 1 validation checkpoint) |
+| **Playtest** | `TestWorld.tscn` (systems) - `VerticalSlice_Level_P1.tscn` (combat sandbox) - `AshfordTown.tscn` (starting town awaiting visual playtest) - `Cinderwatch_Ridge.tscn` (first playable exploration level awaiting visual playtest) |
+| **Last updated** | 2026-12-18 (Ashford town expansion Pass 1) |
 
 **New developer path:** [`CURSOR_ONBOARDING.md`](./CURSOR_ONBOARDING.md) -> this file -> [`DOCUMENTATION_HIERARCHY.md`](./DOCUMENTATION_HIERARCHY.md) -> domain checkpoint for your task.
 
@@ -16,17 +16,17 @@
 
 ## Current Project Revision
 
-**Exploration & Dungeon Pass 1 -- Cinderwatch Graybox Pass 1 (validation failed)**
+**Exploration & Dungeon Pass 1 -- Ashford starting town expansion**
 
-Exploration planning documents are complete. Cinderwatch Ridge exists as a **playable first graybox** launched separately from the combat sandbox. **First experiential validation failed.** The Area is not approved and is not ready for Graybox Pass 2.
+Ashford is now a larger inhabited starting town with districts, a player home, and living residents. Cinderwatch Ridge remains a first playable exploration level. First-visit visual validation is pending for both.
 
 ---
 
 ## Current Development Phase
 
-**Vertical Slice -- Exploration era (correction pending)**
+**Vertical Slice -- Exploration era (playtest pending)**
 
-Combat Foundation remains a stable foundation. Exploration constitutions (World Design Framework, Exploration Framework, Representative Area Brief) remain authoritative. Cinderwatch implementation must be corrected before further expansion.
+Combat Foundation remains a stable foundation. Exploration constitutions (World Design Framework, Exploration Framework, Representative Area Brief) remain authoritative. Ashford and Cinderwatch both need first-visit playtests before further expansion.
 
 > **Combat should serve exploration rather than exploration serving combat.**
 
@@ -36,19 +36,19 @@ Design intent: [`vertical_slice_design_v1.md`](./design/vertical_slice_design_v1
 
 ## Current Milestone
 
-**Cinderwatch Ridge Graybox Pass 1 -- Implemented, validation failed, correction required**
+**Ashford -- Starting town expansion Pass 1, visual playtest pending**
 
-**Checkpoint:** [`project_checkpoint_cinderwatch_graybox_pass1.md`](./checkpoints/project_checkpoint_cinderwatch_graybox_pass1.md)
+**Checkpoint:** [`project_checkpoint_ashford_town_pass1.md`](./checkpoints/project_checkpoint_ashford_town_pass1.md)
 
-**Previous:** Exploration Framework Pass 1 - Representative Area Brief - World Design Framework Rev 1A - Combat Foundation
+**Previous:** Cinderwatch first playable level - Exploration Framework Pass 1 - Representative Area Brief - World Design Framework Rev 1A - Combat Foundation
 
 ---
 
 ## Current Focus
 
-1. Do **not** treat Cinderwatch as complete or Pass-2-ready  
-2. Next work is **Graybox Identity and Access Correction** (see below)  
-3. Keep `VerticalSlice_Level_P1` as combat regression sandbox  
+1. Playtest Ashford: districts, NPC routines, collision, dialogue, and dragon movement.
+2. Playtest both Cinderwatch routes and validate first-visit orientation from the broken span.
+3. Keep `VerticalSlice_Level_P1` as the combat regression sandbox.  
 
 ---
 
@@ -58,7 +58,8 @@ Design intent: [`vertical_slice_design_v1.md`](./design/vertical_slice_design_v1
 |-------|-----------|------------|
 | 1-3 | World Design / Brief / Exploration Framework | **complete** (docs) |
 | 4 | **Cinderwatch Graybox Pass 1** | Implemented -- **validation failed** |
-| 5 | **Cinderwatch Ridge -- Graybox Identity and Access Correction Pass** | Fix identity, span access, routes (**next**) |
+| 5 | **Cinderwatch Ridge -- Graybox Identity and Access Correction Pass** | First-level implementation tested headlessly, visual playtest pending |
+| 5b | **Ashford Starting Town Expansion Pass 1** | Implemented -- headless checks passed, visual playtest pending |
 | 6 | **Graybox Pass 2** | Only after correction revalidation |
 | 7 | **Documentation Cleanup Pass 2** | Future |
 
@@ -81,7 +82,7 @@ Detail: validation checkpoint.
 
 Emberbound (Dragon Rider RPG) proves whether **rider-dragon partnership** is fun -- first in combat, then as a pair moving through a **persistent world of meaningful places**.
 
-`TestWorld` = systems sandbox. `VerticalSlice_Level_P1` = combat teaching sandbox. `Cinderwatch_Ridge` = exploration graybox under correction (not approved).
+`TestWorld` = systems sandbox. `VerticalSlice_Level_P1` = combat teaching sandbox. `AshfordTown` = starting town awaiting visual playtest. `Cinderwatch_Ridge` = first playable exploration level awaiting visual playtest.
 
 ---
 
@@ -99,6 +100,8 @@ Emberbound (Dragon Rider RPG) proves whether **rider-dragon partnership** is fun
 | Representative Area fiction (Cinderwatch) | [`representative_area_brief.md`](./design/representative_area_brief.md) |
 | **Cinderwatch validation checkpoint** | [`project_checkpoint_cinderwatch_graybox_pass1.md`](./checkpoints/project_checkpoint_cinderwatch_graybox_pass1.md) |
 | Cinderwatch implementation notes | [`cinderwatch_ridge.md`](./level/cinderwatch_ridge.md) |
+| Ashford town notes | [`ashford_town.md`](./level/ashford_town.md) |
+| **Ashford town checkpoint** | [`project_checkpoint_ashford_town_pass1.md`](./checkpoints/project_checkpoint_ashford_town_pass1.md) |
 | Combat sandbox graybox | [`vertical_slice_level_p1.md`](./level/vertical_slice_level_p1.md) |
 | Playtest observations | [`playtest_observation_log.md`](./notes/playtest_observation_log.md) |
 

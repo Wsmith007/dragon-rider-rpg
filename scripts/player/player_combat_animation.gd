@@ -45,6 +45,8 @@ func _ready() -> void:
 	if _body_visual != null:
 		_base_body_scale = _body_visual.scale
 	if _weapon_blade != null:
+		_weapon_blade.polygon = PackedVector2Array()
+		_weapon_blade.set_script(preload("res://scripts/visual/weapon_art.gd"))
 		_weapon_blade.z_index = 2
 		_base_blade_scale = _weapon_blade.scale
 
@@ -120,8 +122,7 @@ func _apply_weapon_style() -> void:
 	_style = _WeaponVisualStyle.get_style(profile_id)
 	_weapon_blade.visible = true
 	_weapon_blade.modulate = Color.WHITE
-	_weapon_blade.polygon = _style.get("blade_polygon", PackedVector2Array())
-	_weapon_blade.color = _style.get("blade_color", Color.WHITE)
+	_weapon_blade.set_form(_style["form"])
 	_weapon_blade.scale = _style.get("blade_scale", Vector2.ONE)
 	if _weapon_pivot != null:
 		_weapon_pivot.visible = true
