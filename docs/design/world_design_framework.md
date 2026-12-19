@@ -16,6 +16,7 @@ It does **not** replace the Vertical Slice design constitution ([`vertical_slice
 | Document | Role |
 |----------|------|
 | [`vertical_slice_design_v1.md`](./vertical_slice_design_v1.md) | Slice constitution -- partnership, combat teaching, feature scope |
+| [`emberbound_world_bible.md`](./emberbound_world_bible.md) | Established lore, historical context and unresolved fiction; does not override this framework |
 | [`game_architecture.md`](./game_architecture.md) | Full-game systems map -- politics, races, progression axes |
 | [`vertical_slice_level_p1.md`](../level/vertical_slice_level_p1.md) | Current combat-teaching graybox (pre-exploration-era layout) |
 | [`exploration_framework.md`](./exploration_framework.md) | How Areas are authored, grayboxed, and reviewed |
