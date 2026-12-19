@@ -27,6 +27,7 @@ Standard reading order for every new developer or Cursor chat:
 | Design constitution (slice) | [`design/vertical_slice_design_v1.md`](./design/vertical_slice_design_v1.md) |
 | Design constitution (world) | [`design/world_design_framework.md`](./design/world_design_framework.md) |
 | Exploration production | [`design/exploration_framework.md`](./design/exploration_framework.md) |
+| Lore and fictional history | [`design/emberbound_world_bible.md`](./design/emberbound_world_bible.md) |
 | Live checkpoints | [`checkpoints/`](./checkpoints/) |
 
 ---
