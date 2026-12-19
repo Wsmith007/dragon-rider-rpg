@@ -93,6 +93,7 @@ Emberbound (Dragon Rider RPG) proves whether **rider-dragon partnership** is fun
 | Authority rules when docs disagree | [`DOCUMENTATION_HIERARCHY.md`](./DOCUMENTATION_HIERARCHY.md) |
 | Agent / Cursor workflow | [`CURSOR_ONBOARDING.md`](./CURSOR_ONBOARDING.md) |
 | Slice scope, pacing, defer list | [`vertical_slice_design_v1.md`](./design/vertical_slice_design_v1.md) |
+| Established lore, history and open worldbuilding questions | [`emberbound_world_bible.md`](./design/emberbound_world_bible.md) |
 | World / Areas / exploration philosophy | [`world_design_framework.md`](./design/world_design_framework.md) |
 | How to author / review Areas | [`exploration_framework.md`](./design/exploration_framework.md) |
 | Representative Area fiction (Cinderwatch) | [`representative_area_brief.md`](./design/representative_area_brief.md) |
