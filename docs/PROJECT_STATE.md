@@ -5,8 +5,8 @@
 | | |
 |--|--|
 | **Engine** | Godot 4.6 - GDScript |
-| **Playtest** | `TestWorld.tscn` (systems) - `VerticalSlice_Level_P1.tscn` (combat sandbox) - `Cinderwatch_Ridge.tscn` (exploration graybox -- **not approved**) |
-| **Last updated** | 2026-07-26 (Cinderwatch Graybox Pass 1 validation checkpoint) |
+| **Playtest** | `TestWorld.tscn` (systems) - `VerticalSlice_Level_P1.tscn` (combat sandbox) - `Cinderwatch_Ridge.tscn` (first playable exploration level awaiting visual playtest) |
+| **Last updated** | 2026-12-18 (Cinderwatch first playable level) |
 
 **New developer path:** [`CURSOR_ONBOARDING.md`](./CURSOR_ONBOARDING.md) -> this file -> [`DOCUMENTATION_HIERARCHY.md`](./DOCUMENTATION_HIERARCHY.md) -> domain checkpoint for your task.
 
@@ -16,17 +16,17 @@
 
 ## Current Project Revision
 
-**Exploration & Dungeon Pass 1 -- Cinderwatch Graybox Pass 1 (validation failed)**
+**Exploration & Dungeon Pass 1 -- Cinderwatch first playable level**
 
-Exploration planning documents are complete. Cinderwatch Ridge exists as a **playable first graybox** launched separately from the combat sandbox. **First experiential validation failed.** The Area is not approved and is not ready for Graybox Pass 2.
+Cinderwatch Ridge can be played from the Western Approach to Ridge Outlook by two routes. The first-level implementation addresses the original access and identity findings. First-visit visual validation is pending.
 
 ---
 
 ## Current Development Phase
 
-**Vertical Slice -- Exploration era (correction pending)**
+**Vertical Slice -- Exploration era (playtest pending)**
 
-Combat Foundation remains a stable foundation. Exploration constitutions (World Design Framework, Exploration Framework, Representative Area Brief) remain authoritative. Cinderwatch implementation must be corrected before further expansion.
+Combat Foundation remains a stable foundation. Exploration constitutions (World Design Framework, Exploration Framework, Representative Area Brief) remain authoritative. Cinderwatch needs a first-visit playtest before further expansion.
 
 > **Combat should serve exploration rather than exploration serving combat.**
 
@@ -36,9 +36,9 @@ Design intent: [`vertical_slice_design_v1.md`](./design/vertical_slice_design_v1
 
 ## Current Milestone
 
-**Cinderwatch Ridge Graybox Pass 1 -- Implemented, validation failed, correction required**
+**Cinderwatch Ridge -- First playable level, visual playtest pending**
 
-**Checkpoint:** [`project_checkpoint_cinderwatch_graybox_pass1.md`](./checkpoints/project_checkpoint_cinderwatch_graybox_pass1.md)
+**Original validation checkpoint:** [`project_checkpoint_cinderwatch_graybox_pass1.md`](./checkpoints/project_checkpoint_cinderwatch_graybox_pass1.md)
 
 **Previous:** Exploration Framework Pass 1 - Representative Area Brief - World Design Framework Rev 1A - Combat Foundation
 
@@ -46,9 +46,9 @@ Design intent: [`vertical_slice_design_v1.md`](./design/vertical_slice_design_v1
 
 ## Current Focus
 
-1. Do **not** treat Cinderwatch as complete or Pass-2-ready  
-2. Next work is **Graybox Identity and Access Correction** (see below)  
-3. Keep `VerticalSlice_Level_P1` as combat regression sandbox  
+1. Playtest both Cinderwatch routes and validate first-visit orientation from the broken span.
+2. Judge the dragon moments and the arrival at Ridge Outlook.
+3. Keep `VerticalSlice_Level_P1` as the combat regression sandbox.  
 
 ---
 
@@ -58,7 +58,7 @@ Design intent: [`vertical_slice_design_v1.md`](./design/vertical_slice_design_v1
 |-------|-----------|------------|
 | 1-3 | World Design / Brief / Exploration Framework | **complete** (docs) |
 | 4 | **Cinderwatch Graybox Pass 1** | Implemented -- **validation failed** |
-| 5 | **Cinderwatch Ridge -- Graybox Identity and Access Correction Pass** | Fix identity, span access, routes (**next**) |
+| 5 | **Cinderwatch Ridge -- Graybox Identity and Access Correction Pass** | First-level implementation tested headlessly, visual playtest pending |
 | 6 | **Graybox Pass 2** | Only after correction revalidation |
 | 7 | **Documentation Cleanup Pass 2** | Future |
 
@@ -81,7 +81,7 @@ Detail: validation checkpoint.
 
 Emberbound (Dragon Rider RPG) proves whether **rider-dragon partnership** is fun -- first in combat, then as a pair moving through a **persistent world of meaningful places**.
 
-`TestWorld` = systems sandbox. `VerticalSlice_Level_P1` = combat teaching sandbox. `Cinderwatch_Ridge` = exploration graybox under correction (not approved).
+`TestWorld` = systems sandbox. `VerticalSlice_Level_P1` = combat teaching sandbox. `Cinderwatch_Ridge` = first playable exploration level awaiting visual playtest.
 
 ---
 

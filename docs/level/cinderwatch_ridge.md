@@ -7,67 +7,22 @@
 **Constitution:** [`world_design_framework.md`](../design/world_design_framework.md)  
 **Validation checkpoint:** [`project_checkpoint_cinderwatch_graybox_pass1.md`](../checkpoints/project_checkpoint_cinderwatch_graybox_pass1.md)  
 
-**Status:** Graybox Pass 1 **implemented** -- experiential validation **FAILED** -- Identity and Access Correction required  
+**Status:** The playable first-level pass is ready for a first-visit playtest. The original validation result remains in the checkpoint above.
 
-Launch: **Emberbound Playtest** -> **Cinderwatch Ridge**
+Launch **Emberbound Playtest → Cinderwatch Ridge**.
 
-`VerticalSlice_Level_P1` remains the combat teaching sandbox.
+## Player route
 
----
+| Place | What happens |
+|---|---|
+| Western Approach | Follow the worn signal road through scrub. A scout can ambush the approach. |
+| Broken Signal Span | The dragon stops at the collapse. The far road is visible, and trail cairns mark both ways around the gap. |
+| North shelf and Hearth Grove | The shelf leads into a sheltered rest area. The dragon studies Ember-scar Stone when the rider approaches it. The east opening leads around the occupied Hold and Gate. |
+| South ledge and occupied road | The ledge rejoins the road by scavengers. Camp smoke marks Waystation Hold, and a Brute holds Old Watch Gate. |
+| Ridge Outlook | Reaching the overlook stages a final dragon pause and reveals a distant watchfire. There is no encounter-clear requirement. |
 
-## Do not treat as approved
+The watchtower and sealed high ledge remain landmarks for later visits. Shift+R resets the route feedback, dragon moments, health, and encounter triggers through the existing playtest controls.
 
-This graybox exists to expose problems. It is **not** an approved Representative Area and is **not** ready for Graybox Pass 2.
+## Validation
 
-See the validation checkpoint for confirmed problems and next milestone naming.
-
----
-
-## What exists (implementation inventory)
-
-| Piece | Location |
-|-------|----------|
-| Shell | `scenes/world/Cinderwatch_Ridge.tscn` |
-| Game | `scenes/world/CinderwatchRidgeGame.tscn` |
-| Area logic | `scripts/world/cinderwatch_ridge.gd` |
-| Geometry | `scripts/world/cinderwatch_graybox_geometry.gd` |
-| Shell wiring | `scripts/world/cinderwatch_world_shell.gd` |
-| Menu | LaunchMenu **Cinderwatch Ridge** |
-
-### Landmarks / zones (as coded)
-
-Western Approach, Scrub Flank, Broken Signal Span, Occupied Road, Hearth Grove, Ashroad Watch, Waystation Hold, Old Watch Gate, Ridge Outlook, Ember-scar Stone.
-
-### Dragon staging
-
-Temporary WAIT at span / stone (not validated as Core Memory success).
-
-### Encounters
-
-Scrub Ambush (Scout), Occupied Road (Raider), Waystation Hold (2x Raider), Old Watch Gate (Brute), Outlook Approach (Scout + Raider).
-
----
-
-## Validation summary
-
-> Cinderwatch Ridge Graybox Pass 1 is implemented but has not passed experiential validation.
-
-Confirmed issues (detail in checkpoint): sandbox resemblance, weak ridge identity, Signal Span hard-blocker feel, unclear/inaccessible alternate routes, Core Memory not fairly judgeable until access/identity are fixed.
-
----
-
-## Next milestone
-
-**Cinderwatch Ridge -- Graybox Identity and Access Correction Pass**
-
-Not Graybox Pass 2.
-
----
-
-## Document history
-
-| Date | Change |
-|------|--------|
-| 2026-07-26 | Graybox Pass 1 notes |
-| 2026-07-26 | Identity Pass 4A attempt documented in prior draft |
-| 2026-07-26 | Aligned to validation-failed checkpoint -- correction required |
+The Godot 4.8 headless physics check covers player clearance along both routes from the approach to the outlook, the direct span collision, the three dragon moments, and replay reset. An input-driven walk through the normal Cinderwatch shell also reached the outlook via the north shelf and grove. The target editor remains Godot 4.6. A first-visit playtest should judge whether the routes read clearly from the span, whether the quiet and occupied routes feel distinct, and whether the outlook feels like a destination.

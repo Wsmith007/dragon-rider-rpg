@@ -1,6 +1,5 @@
 extends Node2D
-## Cinderwatch Ridge -- Graybox Pass 1 / Identity Pass 4A.
-## Terrain-first ridge identity; Core Memory at Broken Signal Span.
+## Cinderwatch Ridge area flow, encounters, and exploration moments.
 
 
 const SPAWN_PLAYER := Vector2(-1050, 10)
@@ -18,14 +17,16 @@ const STONE_WAIT_SECONDS := 2.8
 
 var _core_memory_staged := false
 var _ember_stone_staged := false
-var _core_memory_timer: SceneTreeTimer
-var _stone_timer: SceneTreeTimer
+var _outlook_reached := false
+var _moment_wait_position := Vector2.ZERO
+@onready var _moment_timer: Timer = $DragonMomentTimer
 
 
 func _ready() -> void:
 	_configure_encounters()
 	_bind_zone_notifiers()
 	_bind_dragon_staging_areas()
+	_moment_timer.timeout.connect(_release_dragon_moment)
 	call_deferred("_announce_starting_area")
 
 
@@ -40,7 +41,7 @@ func _configure_encounters() -> void:
 	_setup_encounter(
 		$Encounters/OccupiedRoad,
 		"Occupied Road",
-		[{"archetype": VerticalSliceArchetypePresets.Archetype.RAIDER, "offset": Vector2(20, 25)}],
+		[{"archetype": VerticalSliceArchetypePresets.Archetype.RAIDER, "offset": Vector2(20, -20)}],
 	)
 	# Waystation Hold -- scavengers living in the hold
 	_setup_encounter(
@@ -56,15 +57,6 @@ func _configure_encounters() -> void:
 		$Encounters/OldWatchGate,
 		"Old Watch Gate",
 		[{"archetype": VerticalSliceArchetypePresets.Archetype.BRUTE, "offset": Vector2(0, 0)}],
-	)
-	# Outlook approach -- light mix occupying the last stretch (optional pressure before vista)
-	_setup_encounter(
-		$Encounters/OutlookApproach,
-		"Outlook Approach",
-		[
-			{"archetype": VerticalSliceArchetypePresets.Archetype.SCOUT, "offset": Vector2(-60, -20)},
-			{"archetype": VerticalSliceArchetypePresets.Archetype.RAIDER, "offset": Vector2(50, 15)},
-		],
 	)
 
 
@@ -108,7 +100,7 @@ func _bind_dragon_staging_areas() -> void:
 	_add_staging_trigger(
 		staging,
 		"CoreMemorySpan",
-		Rect2(-620, -120, 280, 220),
+		Rect2(-620, -181, 260, 300),
 		_on_core_memory_span_entered
 	)
 	_add_staging_trigger(
@@ -116,6 +108,12 @@ func _bind_dragon_staging_areas() -> void:
 		"EmberScarStone",
 		Rect2(10, -310, 70, 70),
 		_on_ember_stone_entered
+	)
+	_add_staging_trigger(
+		staging,
+		"OutlookArrival",
+		Rect2(CinderwatchGrayboxGeometry.OUTLOOK - Vector2(40, 39), Vector2(80, 78)),
+		_on_outlook_entered
 	)
 
 
@@ -156,42 +154,48 @@ func _on_core_memory_span_entered(body: Node2D) -> void:
 	if _core_memory_staged:
 		return
 	_core_memory_staged = true
-	# Shared observation: dragon holds at the lip, looking across the collapse toward the far road.
-	var wait_point := _geometry.get_grove_hesitation_point()
-	_dragon.command_behavior.set_wait(wait_point)
-	_show_moment("Your dragon watches the broken span...")
+	_show_moment("Your dragon stops at the broken span. A worn trail climbs around the cleft.")
+	_stage_dragon_wait(_geometry.get_span_wait_position(), CORE_MEMORY_WAIT_SECONDS)
 	print("CINDERWATCH | Core Memory staging | shared observation at ravine")
-	_core_memory_timer = get_tree().create_timer(CORE_MEMORY_WAIT_SECONDS)
-	_core_memory_timer.timeout.connect(_release_dragon_from_core_memory, CONNECT_ONE_SHOT)
-
-
-func _release_dragon_from_core_memory() -> void:
-	if _dragon == null or not is_instance_valid(_dragon):
-		return
-	if _dragon.command_behavior.is_waiting:
-		_dragon.command_behavior.recall()
-	print("CINDERWATCH | Core Memory staging | dragon recalls")
 
 
 func _on_ember_stone_entered(body: Node2D) -> void:
-	if not body.is_in_group("player"):
-		return
-	if _ember_stone_staged:
+	if not body.is_in_group("player") or _ember_stone_staged:
 		return
 	_ember_stone_staged = true
 	var stone := _geometry.get_ember_stone_position()
-	_dragon.command_behavior.set_wait(stone + Vector2(28, 10))
+	_stage_dragon_wait(stone + Vector2(28, 10), STONE_WAIT_SECONDS)
 	_show_moment("Your dragon studies the ember-scarred stone.")
 	print("CINDERWATCH | Ember-scar Stone staging")
-	_stone_timer = get_tree().create_timer(STONE_WAIT_SECONDS)
-	_stone_timer.timeout.connect(_release_dragon_from_stone, CONNECT_ONE_SHOT)
 
 
-func _release_dragon_from_stone() -> void:
-	if _dragon == null or not is_instance_valid(_dragon):
+func _on_outlook_entered(body: Node2D) -> void:
+	if not body.is_in_group("player") or _outlook_reached:
 		return
-	if _dragon.command_behavior.is_waiting:
-		_dragon.command_behavior.recall()
+	_outlook_reached = true
+	_stage_dragon_wait(CinderwatchGrayboxGeometry.OUTLOOK + Vector2(28, 13), 4.0)
+	_show_moment("Ridge Outlook reached. Beyond the ash, another watchfire burns.")
+	print("CINDERWATCH | Ridge Outlook reached")
+
+
+func _stage_dragon_wait(position: Vector2, seconds: float) -> void:
+	if _dragon.survivability.is_knocked_out():
+		return
+	var command = _dragon.command_behavior
+	if command.has_pending_command():
+		return
+	# A new landmark may supersede a scripted wait. Respect the rider's wait order.
+	if command.is_waiting and (_moment_timer.is_stopped() or command.wait_position != _moment_wait_position):
+		return
+	_moment_wait_position = position
+	command.set_wait(position)
+	_moment_timer.start(seconds)
+
+
+func _release_dragon_moment() -> void:
+	var command = _dragon.command_behavior
+	if command.is_waiting and command.wait_position == _moment_wait_position:
+		command.recall()
 
 
 func _apply_hearth_grove_rest() -> void:
@@ -215,15 +219,19 @@ func _show_moment(text: String) -> void:
 
 func _announce_starting_area() -> void:
 	_announce_area("Western Approach")
+	_show_moment("Follow the old signal road to Ridge Outlook.")
 
 
 func restart_slice() -> void:
 	_core_memory_staged = false
 	_ember_stone_staged = false
+	_outlook_reached = false
+	_moment_timer.stop()
 	_player.global_position = SPAWN_PLAYER
 	_player.velocity = Vector2.ZERO
 	_dragon.global_position = SPAWN_DRAGON
 	_dragon.velocity = Vector2.ZERO
+	_dragon.survivability.reset_to_full()
 	if _dragon.command_behavior.is_waiting:
 		_dragon.command_behavior.recall()
 
@@ -253,5 +261,5 @@ func restart_slice() -> void:
 		if encounter is VerticalSliceEncounter:
 			(encounter as VerticalSliceEncounter).reset_encounter()
 
-	_announce_area("Western Approach")
+	_announce_starting_area()
 	print("CINDERWATCH | restart | Shift+R")
