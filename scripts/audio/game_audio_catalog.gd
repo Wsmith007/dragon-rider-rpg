@@ -99,6 +99,16 @@ static func get_playback(event: GameAudioEvent.Event) -> Dictionary:
 			return _entry(PLACEHOLDER_DRAGON, BUS_DRAGON, 3.0, 0.96, 1.02, true)
 		GameAudioEvent.Event.DRAGON_WAIT:
 			return _entry(PLACEHOLDER_DRAGON, BUS_DRAGON, -2.0, 0.92, 0.98, true)
+		GameAudioEvent.Event.TOWN_HAMMER:
+			return _entry(PLACEHOLDER_HEAVY, BUS_AMBIENT, -16.0, 0.92, 1.04, true)
+		GameAudioEvent.Event.TOWN_SAW:
+			return _entry(PLACEHOLDER_IMPACT, BUS_AMBIENT, -18.0, 1.15, 1.28, true)
+		GameAudioEvent.Event.TOWN_FOUNTAIN:
+			return _entry(PLACEHOLDER_DRAGON, BUS_AMBIENT, -14.0, 1.2, 1.35, true)
+		GameAudioEvent.Event.TOWN_BIRDS:
+			return _entry(PLACEHOLDER_UI_SOFT, BUS_AMBIENT, -18.0, 1.3, 1.5, true)
+		GameAudioEvent.Event.TOWN_LIVESTOCK:
+			return _entry(PLACEHOLDER_DRAGON, BUS_AMBIENT, -17.0, 0.7, 0.82, true)
 		_:
 			return {}
 

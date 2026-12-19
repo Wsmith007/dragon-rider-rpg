@@ -28,6 +28,7 @@
 | Audio | `checkpoints/project_checkpoint_audio_feedback_pass1.md`, `audio/audio_placeholder_assets.md` |
 | Slice level / encounters (combat sandbox) | `level/vertical_slice_level_p1.md` |
 | Cinderwatch Ridge / exploration Area | `level/cinderwatch_ridge.md`, `checkpoints/project_checkpoint_cinderwatch_graybox_pass1.md`, `design/representative_area_brief.md` |
+| Ashford starting town | `level/ashford_town.md`, `checkpoints/project_checkpoint_ashford_town_pass1.md` |
 | Informal playtest | `notes/playtest_observation_log.md` |
 
 ### Supporting context (as needed)

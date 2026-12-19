@@ -114,6 +114,8 @@ Checkpoints describe **live or recently shipped behavior**. Each checkpoint owns
 | [`vertical_slice_level_p1.md`](./level/vertical_slice_level_p1.md) | Combat-era graybox layout, named encounters (sandbox) |
 | [`cinderwatch_ridge.md`](./level/cinderwatch_ridge.md) | Cinderwatch implementation notes |
 | [`project_checkpoint_cinderwatch_graybox_pass1.md`](./checkpoints/project_checkpoint_cinderwatch_graybox_pass1.md) | Cinderwatch Graybox Pass 1 validation outcome (failed; correction required) |
+| [`ashford_town.md`](./level/ashford_town.md) | Ashford starting town implementation notes |
+| [`project_checkpoint_ashford_town_pass1.md`](./checkpoints/project_checkpoint_ashford_town_pass1.md) | Ashford town expansion Pass 1 -- implemented, visual playtest pending |
 
 ### Future checkpoints
 

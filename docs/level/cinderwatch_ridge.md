@@ -9,7 +9,7 @@
 
 **Status:** The playable first-level pass is ready for a first-visit playtest. The original validation result remains in the checkpoint above.
 
-Launch **Begin at Ashford**. The east gate leads to Cinderwatch Ridge, and the lantern arch at Ridge Outlook leads to Second Watch. Each area has a return crossing.
+Launch **Begin at Ashford**. Ashford is the expanded starting town; see [`ashford_town.md`](./ashford_town.md). The east gate leads to Cinderwatch Ridge, and the lantern arch at Ridge Outlook leads to Second Watch. Each area has a return crossing.
 
 ## Player route
 
