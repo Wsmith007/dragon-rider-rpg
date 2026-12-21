@@ -1,6 +1,6 @@
 # Emberbound — World Bible
 
-**Revision:** 0.3 — racial magical traditions and bonding methodologies, December 20, 2026  
+**Revision:** 0.4 — dragon biology, awakening and civilization, December 20, 2026  
 **Scope:** Fiction and long-term narrative intent; not an implementation specification.  
 **Authority:** Supporting design document; established lore is the central reference for fictional history, subject to existing approved fiction and explicit user decisions. Do not override existing Level 1 design constitutions or live system checkpoints.  
 **Recovery date:** December 18, 2026 (local time).
@@ -45,9 +45,9 @@ Do not assume every bonded rider necessarily gains magic, that dragons are the s
 
 ## 5. Dragons and partnership
 
-**Established / documented design intent:** Dragons are intelligent, autonomous companions rather than controllable pets. They evaluate danger, instinct, rider intent and the state of their relationship. They may cooperate, hesitate, reinterpret commands, ignore instructions or act independently. Strong bonds improve cooperation without removing autonomy.
+**Established / documented design intent:** Bonded dragons are intelligent, autonomous companions rather than controllable pets. They evaluate danger, instinct, rider intent and the state of their relationship. They may cooperate, hesitate, reinterpret commands, ignore instructions or act independently. Strong bonds improve cooperation without removing autonomy.
 
-Communication develops from emotions, instincts, impressions and fragmented imagery toward symbolic thought and eventually telepathic speech and memory sharing. Emotional transparency is also a documented future direction. These are design targets, not claims that all stages are implemented.
+Communication develops from emotions, instincts, impressions and fragmented imagery toward symbolic thought and eventually mental conversation and memory sharing (never physical speech; see section 16). Emotional transparency is also a documented future direction. These are design targets, not claims that all stages are implemented.
 
 Bond Strength represents relationship depth and resilience; Sync represents current/recent coordination; Instability represents emotional or magical strain. These are design-system concepts, not necessarily terms inhabitants use in dialogue. The relationship framework protects Bond Strength from routine per-encounter farming. Trust State is deprecated as a gameplay statistic, not as an ordinary concept of trust.
 
@@ -101,9 +101,9 @@ The World Design Framework requires persistent meaningful geography: places, not
 ## 10. Unresolved lore register
 
 - Earliest recorded civilizations, creation stories and competing beliefs; true origins remain deliberately unknown.
-- Dragon biology, reproduction, society, language, population and unbonded life.
+- Exact dragon reproductive mechanics, demographics, maturation, ecological limits and regional distributions; broad foundations established in section 16.
 - Physical appearance, cultures, languages, beliefs and internal diversity of each people; especially Veyrin.
-- First bonding individuals, precise discovery mechanisms and specific historical pressures behind delayed adoption. Broad motivations established in section 15.
+- First bonding individuals, precise rescue event, location and specific historical pressures behind delayed adoption. Broad motivations established in section 15.
 - Detailed magic mechanics, costs, inheritance probabilities, institutions and consequences; remaining bonding questions in sections 13 and 15.
 - Historical chronology, conflicts, treaties, migrations and technology.
 - Political factions, governments, rider institutions, laws and current conflict triggers.
@@ -121,6 +121,8 @@ Recovered conversation decisions (UTC timestamps, original full transcripts not 
 - 2026-12-18 — starting town design direction and subsequent map brainstorming.
 - 2026-12-19 (local session) — explicit user choices on unknown origins, divinity, natural magic, ancestral rebonding, progressive agelessness, return to mortality, lost prehistory and session roadmap.
 - 2026-12-20 (local session) — Session 2 discussion and explicit final choices: Human active affinity 35–45%, general rune accessibility with specialized affinity-dependent exceptions, ambient and stored energy, self-sustaining rune-mediated bonds, exceptionally rare Veyrin awakening, universal longevity rules. Earlier rune/resonance terminology was recalled but its original transcript was not recovered; current approval is the authority.
+
+- 2026-12-20 (local session) — Session 3 explicit decisions and approvals on dragon awakening, first bond, imprinting, forced bonding, severance, growth, magic, migration and society; governance and survival of earliest awakened dragons provisional.
 
 Repository: Wsmith007/dragon-rider-rpg, main. Relevant documents reviewed in the current conversation:
 - docs/DOCUMENTATION_HIERARCHY.md — authority and supporting-document rules.
@@ -159,20 +161,20 @@ Elven natural agelessness and widespread innate magic gave them advantages befor
 Working historical sequence (labels not official): Lost Prehistory → Age Before Riders → First Bond (Elves) → Human Awakening → Changing Balance → Expansion of Bonding (Dwarves and Veyrin) → Age of Rider Powers → Present Age. Dates and durations remain open.
 
 ### Deferred questions
-- Whether a living pair can sever a bond.
+- Whether a deliberately severed bond can be restored; intentional severance is possible (section 16).
 - Whether a surviving rider can bond with another dragon.
 - Effects of accumulated ancestral connections on compatibility and power.
 - Exact Spark manifestation, magical costs and limits.
-- Dragon biology, reproduction, populations and pre-bond society.
+- Exact dragon biological and population parameters (section 16).
 
 ## 14. Worldbuilding roadmap
 
-Sessions 1 and 2 complete: foundational lore and racial magical identities. Physical appearance, specific cultures and earliest known homelands remain deferred. Next: dragons before riders. Avoid treating any species as culturally uniform.
+Sessions 1–3 complete: foundational lore, racial magical identities and dragon biology/civilization. Physical appearance, specific cultures and earliest known homelands remain deferred. Next: nature and laws of magic. Avoid treating any species as culturally uniform.
 
 1. Foundational lore — complete for this session; deferred questions retained.
 2. Four races — magical traditions and broad historical identities established in Session 2; physical identity, specific early civilizations, cultures and internal diversity deferred to later sessions.
-3. Dragons before riders — next session: biology, habitats, population, society, reproduction, communication, interspecies relationships and circumstances of the first willing bond.
-4. Magic — laws, abilities, limitations, education and interpretations.
+3. Dragons before riders — complete for broad foundations; detailed parameters and provisional governance remain open (section 16).
+4. Magic — next session: laws, abilities, limitations, education and interpretations.
 5. Historical timeline — ages, first riders, migrations, discoveries, conflicts and figures.
 6. Geography — landmasses, waterways, climate, resources and earliest known homelands.
 7. Nations and civilizations — governments, borders, cities, trade and settlements.
@@ -225,10 +227,10 @@ Fractured resonance originates from Veyrin attempts to copy Dwarven technology i
 | Magical connection | Direct natural resonance | Rune-mediated regulated resonance | Imperfect rune-mediated resonance |
 | Natural affinity awakening | Significant potential | Limited; no major population shift | Exceptionally rare |
 | Magical stability | Natural resonance | Engineered regulation | Unpredictable |
-| Emotional depth and autonomy | Equal potential; dragon autonomy preserved | Same | Same |
+| Emotional depth and autonomy | Equal potential in voluntary bonds; dragon autonomy preserved | Same | Same |
 | Longevity and ancestral rebonding | Shared underlying rules | Same | Same |
 
-Rune-mediated initiation establishes a lasting magical framework integrated into the bond itself. Once successfully formed, the bond is self-sustaining; destruction of an external rune artifact does not automatically sever it. This does not resolve whether living pairs can intentionally sever bonds. All four races follow the same progressive longevity rules, including gradual return to natural aging after dragon death where applicable. Different magical stability does not inherently imply weaker emotional compatibility, trust or relationship depth. Do not directly translate fictional resonance into numerical gameplay stats without a separate design decision.
+Rune-mediated initiation establishes a lasting magical framework integrated into the bond itself. Once successfully formed, the bond is self-sustaining; destruction of an external rune artifact does not automatically sever it. Intentional severance is possible through advanced magic (section 16). All four races follow the same progressive longevity rules, including gradual return to natural aging after dragon death where applicable. Different magical stability does not inherently imply weaker emotional compatibility, trust or relationship depth. Do not directly translate fictional resonance into numerical gameplay stats without a separate design decision.
 
 ### Consolidated working historical sequence
 
@@ -240,4 +242,49 @@ This supersedes the shorter working sequence in section 13 as a planning outline
 
 Session 2 establishes racial magical identities, not complete racial civilizations. Deferred: physical characteristics, specific cultures and homelands, detailed magic laws and energy costs, specialized rune activation requirements, inheritance and awakening mechanics, institutions, trade routes and named historical events.
 
-Session 3: dragons before riders — biology and reproduction, habitats and population, intelligence and communication, social structures, relationships with the four peoples, why the first dragon willingly bonded with an Elf, and wild dragons' responses to rider civilizations. Continue reviewing approved decisions at session boundaries before repository updates.
+Session 3 completed; see section 16. Continue reviewing approved decisions at session boundaries before repository updates.
+
+
+## 16. Dragons, awakening and civilization — session 3 (December 20, 2026)
+
+### Established: biology and regional ancestry
+Dragons are naturally ageless but killable. Common species with interbreeding regional populations; mountain, woodland, coastal and desert are working habitat categories, not rigid classes or confirmed geographic regions. Ancestry influences physical adaptations and magical affinity without dictating either. Migration and mixed ancestry are possible. Pairings across regions and peoples are unrestricted by ancestry; local availability and historical relationships influence prevalence. Exact distributions and anatomy remain open.
+
+Growth is rapid when young and progressively diminishes with age; ancestry, environment, individual biology and magical development influence eventual size. Ancient dragons can be colossal without unlimited growth or universal size. Age alone does not determine size, intelligence or power. Flight uses functional wings and instinctive magical assistance; injury and magical exhaustion may affect flight. Exact maturation, dimensions and limits remain open.
+
+Dragons can lay multiple eggs, which may remain dormant for years, centuries or potentially longer; clutchmates need not hatch together. Biological, environmental and magical conditions influence hatching, but precise mechanisms, clutch sizes, frequency and maximum dormancy are deliberately unspecified. Eggs can hatch without riders. Nest protection varies; eggs are not indestructible. Large-scale resonance effects on hatching remain possible, not established.
+
+### Population — working estimate, not fixed canon
+Thousands of living dragons worldwide at minimum. Illustrative model selected during discussion: 35,000 living, 15% currently bonded (5,250), 40% of unbonded highly awakened (11,900), remaining 17,850 less awakened. Cognitive development is a continuum, not binary classes. Dormant eggs excluded; count unknown. Revisit after geography, ecology and humanoid demographics.
+
+### Established: cognitive awakening and communication
+Before the First Bond dragons were predominantly wild, unpredictable and instinct-driven, with latent intelligence and individual variation. Bonding began awakening higher cognition. Direct bonding, hereditary predisposition, learning and resonant interaction with awakened dragons can spread cognitive development without requiring every dragon to bond. Exact inheritance and transmission mechanics open. Age does not determine awakening; intelligence does not determine morality or peacefulness. Awakening is permanent after rider death or severance. Grief can profoundly alter behavior, including deliberate withdrawal into apparently wild existence.
+
+Dragons do not speak aloud in humanoid language. Natural vocalizations and body language coexist with magical resonance: basic emotions and intentions, imagery and sensations, deliberate thoughts, complex mental conversation, deep memory and experience sharing. Cross-species mental communication without a bond is possible but exceptionally difficult, potentially requiring affinity, practice and familiarity. Bonded communication develops progressively; mental voice is not physical speech.
+
+### Established: First Bond and early rider traditions
+A curious Elf gradually earns the trust of a mature wild dragon through repeated encounters. A rescue event in which one saves the other triggers their accidental permanent magical connection. The dragon begins higher cognitive awakening. The first rider gathers receptive Elves to investigate and intentionally reproduce bonding; after a few successes and many difficulties they discover that dragons approaching hatching or recently hatched are much more receptive. Names, location, who saves whom, dates and exact developmental window remain open. Mature first-time bonding is possible but exceptionally rare; age does not cap eventual bond depth. Elven traditions precede Human direct bonding and later Dwarven and Veyrin methodologies.
+
+### Established: selective magical imprinting
+A developing dragon instinctively senses prospective riders' temperament, personality, emotions, intentions and magical compatibility, potentially before hatching. This is not perfect mind-reading or moral judgment. Similar or complementary personalities may appeal; individual preference varies. The dragon can reject all candidates. Ordinary voluntary bonds require mutual instinctive emotional and magical receptiveness, not necessarily conscious knowledge or intent. Early-life imprinting is the usual first-bond route; mature first-time bonds rely on exceptional trust and compatibility. Ancestral rebonding remains distinct and restricted by section 13. Rune-mediated voluntary initiation facilitates rather than overrides acceptance. Bond formation does not guarantee relationship quality or obedience.
+
+### Established: forced rune-mediated bonding
+Advanced rune technology can theoretically impose a bond despite lack of receptiveness, bypassing the normal voluntary requirement. This is a dangerous application, not a fourth racial tradition or an inherent feature of Dwarven or Veyrin bonds. Knowledge may cross racial boundaries. Forced synchronization does not grant control over a dragon. Severe potential consequences for either participant include magical feedback, pain, exhaustion, emotional intrusion, cognitive disruption, unstable synchronization, psychological distress, injury and death. Structured regulation may contain some effects but cannot manufacture trust; fractured methods may worsen feedback. Genuine trust developing later could potentially stabilize an imposed bond. Specific cultural laws, military programs and clan attitudes remain open; no universal racial endorsement.
+
+### Established: intentional severance and residual effects
+All bonds can theoretically be severed by sufficiently advanced magic. Difficulty and risks depend on nature, depth, duration and stability; cooperation and ancestral complexity may matter. Severance can cause severe physical, magical, emotional or cognitive harm, including death. It is not a convenient way to change partners. After death or magical severance, mortal riders return to normal aging extremely slowly, with longer and deeper bonds producing slower return. No retroactive aging; naturally ageless Elves remain ageless. Ordinary physical distance does not sever a bond. Dragon awakening is not lost. Original and accumulated ancestral magical traces are not erased, and severance does not bypass ancestral eligibility restrictions. Working explanation: active connection versus residual magical imprint; exact mechanisms and restoration of a severed bond remain open, as does whether a surviving rider can bond another dragon.
+
+### Established: natural dragon magic
+Magic is the same natural phenomenon as in section 15. Dragons possess inherent magical capabilities, individual affinities and learned abilities; bonding may unlock additional potential but is not necessary for magic. Awakening enables increasingly deliberate manipulation. Regional ancestry influences but does not dictate breath and other affinities. Multiple abilities may be learned beyond dominant natural talents. Fire, frost, electricity and wind are illustrative expressions, not an exhaustive list or fixed regional assignments. Detailed costs, limits and elemental mechanics deferred to Session 4.
+
+### Established direction: territories and society
+Dragons are naturally territorial but can migrate, explore and establish new territories. Resources, nesting, disputes, environmental and magical changes, civilization pressures and personal interests can motivate migration. Ancient migration routes may influence settlements. Regional populations remain connected through migration and interbreeding.
+
+Sophisticated dragon society emerges primarily after the First Bond and spread of awakening. Solitary dragons, family groups, regional communities, periodic assemblies and more formal councils can coexist. Gathering grounds, expansive territories, flight corridors and shared mental memories suit dragon biology better than conventional cities and written records. Social organization varies by region and awakening; no requirement that all dragons participate.
+
+Provisional governance direction (accepted for now): decentralized regional societies with occasional larger assemblies, no universally recognized authority. Ancient dragons may have influence without automatic rule. A unified council could emerge later, not established present-day fact.
+
+Approved philosophical possibilities: partnership, independence, preservation, opposition to rider institutions, supremacy and neutrality. These are not yet named factions; bonded status does not dictate ideology. Provisional historical possibility (accepted for now): some earliest awakened dragons may survive into the present and remember pre-rider history, without knowing true species or world origins.
+
+### Session closure
+Session 3 complete for broad dragon foundations. Next: Session 4, nature and laws of magic (energy, affinity, resonance, costs, limitations, training, runes and consequences). Preserve open details above, especially population, governance, historical individuals, exact biological mechanisms and severance/restoration. No gameplay implementation is authorized by this lore consolidation.
