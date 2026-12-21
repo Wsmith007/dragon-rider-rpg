@@ -1,6 +1,6 @@
 # Emberbound — World Bible
 
-**Revision:** 0.4 — dragon biology, awakening and civilization, December 20, 2026  
+**Revision:** 0.5 — completed foundational worldbuilding and Dragon Homeland, December 20, 2026  
 **Scope:** Fiction and long-term narrative intent; not an implementation specification.  
 **Authority:** Supporting design document; established lore is the central reference for fictional history, subject to existing approved fiction and explicit user decisions. Do not override existing Level 1 design constitutions or live system checkpoints.  
 **Recovery date:** December 18, 2026 (local time).
@@ -30,18 +30,18 @@ Ageless does not mean invulnerable. Exact maturation, reproduction and demograph
 
 1. All four peoples and wild dragons exist before bonding.
 2. Elves first discover dragon bonding.
-3. Humans copy the discovery relatively shortly afterward.
+3. Humans adopt direct bonding relatively shortly afterward through individual Elven–Human cooperation despite opposition from some Elven institutions.
 4. Dwarves and Veyrin adopt bonding much later, under pressure. Human riders' emerging magical abilities and longevity contributed to the changing balance of power; specific events and pressures remain open.
 5. The current era is marked by increasing tensions among races and rider factions.
-6. The desired eventual narrative outcome is a unified rider order governing peace. This is a future goal, not an institution already established in the current era.
+6. A unified rider order is one possible future narrative outcome, not a predetermined conclusion or an existing universal institution.
 
-No absolute dates, named ages, first riders, wars, treaties or founders have been verified. The numbered sequence is editorial organization, not official era naming.
+Recorded history extends beyond 30,000 years; the First Bond occurred approximately 5,000–8,000 years ago. Exact dates, official age names, first rider identities, wars, treaties and founders remain open. The numbered sequence is editorial organization, not official era naming.
 
 ## 4. Magic — established
 
 Magic exists independently of dragon bonding. Magical ability is not universal at birth among the peoples, except that nearly all Elves possess it. Bonding with a dragon can awaken magical ability. The spread of direct dragon bonding substantially increased natural magical affinity among Humans; rune-mediated bonding did not produce comparable population-wide changes among Dwarves or Veyrin. See section 15.
 
-Do not assume every bonded rider necessarily gains magic, that dragons are the sole source of magic, or that every Elf possesses magic. Exact inheritance mechanisms, costs, limits, schools and social regulation remain open; the approved broad awakening pathways are in section 15.
+Do not assume every bonded rider necessarily gains magic, that dragons are the sole source of magic, or that every Elf possesses magic. Exact inheritance mechanisms, numerical costs, schools and specific regulations remain open; broad awakening pathways are in section 15 and magical laws in section 17.
 
 ## 5. Dragons and partnership
 
@@ -84,15 +84,15 @@ Core Memory: “Cinderwatch Ridge -- where my dragon stopped at the broken signa
 
 A living medieval-style settlement with a circular cobbled market and fountain, shops and workshops (carpenter, butcher, smith and other appropriate trades), housing district, farms, fences or dense forest at the outskirts. Inhabitants should be comparable in size to the player, physically solid, and visibly occupied with work or purposeful travel. Dialogue should be occasional and unobtrusive. These are town design requirements, not established historical facts. The name Ashford and nearby Second Watch appeared in prior prototype summaries but their canonical status and placement are unverified.
 
-### World map — open
+### World map — established broad framework; detailed layout open
 
-No confirmed continental layout, distances, political borders or other named regions were recovered. Crownlands, Elderwood, Ironspine Mountains, Veilwilds, Ashen Reach, Frostbound North, Shattered Coast and Dragonwilds were new proposals in the December map prompt, not recovered canon. Their racial associations and terrain are also proposals. Do not import them as established geography.
+One large primary continent, neighboring continents and substantial island regions are established, including the isolated Dragon Homeland (section 19). Exact continental layout, distances, political borders and names remain open. Crownlands, Elderwood, Ironspine Mountains, Veilwilds, Ashen Reach, Frostbound North, Shattered Coast and Dragonwilds were new proposals in the December map prompt, not recovered canon. Their racial associations and terrain are also proposals. Do not import them as established geography.
 
 ## 8. Narrative
 
-**Established direction:** The current era has rising tensions; a unified rider order governing peace is the desired eventual outcome. The player's relationship with a dragon and influence on rider society are central.
+**Established direction:** The current era has rising tensions; a unified rider order is one possible outcome among several, including widespread war. The player's relationship with a dragon and influence on rider society are central. The player selects race and background and begins before meeting their dragon; see section 23.
 
-**Unverified draft:** A prior recap described a player starting already bonded to one young dragon and a four-act narrative. The original plot details and approval were not recovered. Do not invent missing acts or assume a fixed protagonist origin.
+**Unverified draft:** A prior recap described a player starting already bonded to one young dragon and a four-act narrative. The original plot details and approval were not recovered. The already-bonded opening is superseded by the approved pre-bond opening. Do not invent missing acts or assume a fixed protagonist origin.
 
 ## 9. World design constraints — authoritative design intent
 
@@ -108,7 +108,7 @@ The World Design Framework requires persistent meaningful geography: places, not
 - Historical chronology, conflicts, treaties, migrations and technology.
 - Political factions, governments, rider institutions, laws and current conflict triggers.
 - Geography, climate, resources, settlements, trade and borders.
-- Protagonist origins, narrative acts, named characters and endings.
+- Specific protagonist backgrounds and starting locations, narrative acts, named characters and exact endings; broad opening and branching direction established in section 23.
 - Starting town name and location; Cinderwatch collapse and wider signal network.
 
 ## 11. Source register and recovery limitations
@@ -123,6 +123,8 @@ Recovered conversation decisions (UTC timestamps, original full transcripts not 
 - 2026-12-20 (local session) — Session 2 discussion and explicit final choices: Human active affinity 35–45%, general rune accessibility with specialized affinity-dependent exceptions, ambient and stored energy, self-sustaining rune-mediated bonds, exceptionally rare Veyrin awakening, universal longevity rules. Earlier rune/resonance terminology was recalled but its original transcript was not recovered; current approval is the authority.
 
 - 2026-12-20 (local session) — Session 3 explicit decisions and approvals on dragon awakening, first bond, imprinting, forced bonding, severance, growth, magic, migration and society; governance and survival of earliest awakened dragons provisional.
+
+- 2026-12-20 (local session) — Sessions 4–12 selections, reconciliation, final foundational decisions, Dragon Homeland additions and explicit approval of Revision 0.5. Current explicit decisions supersede conflicting earlier narrative intent.
 
 Repository: Wsmith007/dragon-rider-rpg, main. Relevant documents reviewed in the current conversation:
 - docs/DOCUMENTATION_HIERARCHY.md — authority and supporting-document rules.
@@ -158,7 +160,7 @@ Rebonding is uncommon even among Humans because bonded riders can live indefinit
 ### Approved broad historical implications
 Elven natural agelessness and widespread innate magic gave them advantages before bonding. Human adoption introduced potentially ageless and magically empowered Humans, shifting the balance of power and contributing to later adoption by Dwarves and Veyrin. Riders can accumulate wealth, knowledge and influence over centuries, creating social divides and unusual succession practices. Some earliest riders may still live in the present era. These are general directions, not named events or characters.
 
-Working historical sequence (labels not official): Lost Prehistory → Age Before Riders → First Bond (Elves) → Human Awakening → Changing Balance → Expansion of Bonding (Dwarves and Veyrin) → Age of Rider Powers → Present Age. Dates and durations remain open.
+Working historical sequence (labels not official): Lost Prehistory → Age Before Riders → First Bond (Elves) → Human Awakening → Changing Balance → Expansion of Bonding (Dwarves and Veyrin) → Age of Rider Powers → Present Age. Exact dates and durations remain open; see section 18 for approved broad timescales.
 
 ### Deferred questions
 - Whether a deliberately severed bond can be restored; intentional severance is possible (section 16).
@@ -169,22 +171,7 @@ Working historical sequence (labels not official): Lost Prehistory → Age Befor
 
 ## 14. Worldbuilding roadmap
 
-Sessions 1–3 complete: foundational lore, racial magical identities and dragon biology/civilization. Physical appearance, specific cultures and earliest known homelands remain deferred. Next: nature and laws of magic. Avoid treating any species as culturally uniform.
-
-1. Foundational lore — complete for this session; deferred questions retained.
-2. Four races — magical traditions and broad historical identities established in Session 2; physical identity, specific early civilizations, cultures and internal diversity deferred to later sessions.
-3. Dragons before riders — complete for broad foundations; detailed parameters and provisional governance remain open (section 16).
-4. Magic — next session: laws, abilities, limitations, education and interpretations.
-5. Historical timeline — ages, first riders, migrations, discoveries, conflicts and figures.
-6. Geography — landmasses, waterways, climate, resources and earliest known homelands.
-7. Nations and civilizations — governments, borders, cities, trade and settlements.
-8. Religion and mythology — competing beliefs, traditions and legends without resolving divinity.
-9. Rider institutions and factions — orders, laws, dynasties and political influence.
-10. Present world — conflicts, alliances, social conditions and threats.
-11. Narrative integration — player origins, characters, progression and outcomes.
-12. World atlas — map grounded in established history and geography.
-
-Roadmap is iterative: geography and history develop together; preliminary maps may be revised. Consolidate and commit approved lore at session boundaries rather than after each brainstorming message. Preserve existing design authority and implementation status.
+Phase I foundational sessions 1–12 are complete and approved. Sections 13, 15–24 preserve their decisions; section 25 sets the Phase II roadmap. Geography and history develop iteratively; preliminary maps may be revised. Consolidate and commit approved lore at session boundaries rather than after each brainstorming message. Preserve existing design authority and implementation status.
 
 
 ## 15. Racial magical traditions — session 2 (December 20, 2026)
@@ -218,7 +205,7 @@ Dwarves historically export magical products and services, including to Humans. 
 
 Working engineering model (design proposal, not a fixed universal law): source supplies energy; conduit directs it; regulator stabilizes it; expression produces the effect. Materials, complexity, energy availability, construction and maintenance constrain performance. Illustrative applications include illumination, heating, reinforcement, preservation, containment and detection; exact capabilities and costs remain open.
 
-Fractured resonance originates from Veyrin attempts to copy Dwarven technology in desperation. Incomplete reproduction of stabilizing techniques is the working explanation for unpredictable output and powerful surges. Veyrin practitioners can develop expertise in exploiting instability; this is not a sign of inferior intelligence. Exact mechanisms, limits, circumstances of knowledge acquisition and timing of early non-bonding applications remain open.
+Fractured resonance originates from Veyrin attempts to copy Dwarven technology in desperation. Incomplete reproduction of stabilizing techniques is the working explanation for unpredictable output and powerful surges. Veyrin practitioners can develop expertise in exploiting instability; this is not a sign of inferior intelligence. The broad acquisition circumstances are established in the Gathering of Clans (section 18); exact mechanisms, limits and timing of early non-bonding applications remain open.
 
 ### Established: bonding methodologies
 
@@ -234,9 +221,9 @@ Rune-mediated initiation establishes a lasting magical framework integrated into
 
 ### Consolidated working historical sequence
 
-Lost Prehistory → Early Civilizations → Age of Natural Magic → Dwarven Rune Revolution → Age of Magical Trade → First Bond (Elves) → Human Awakening → Changing Balance → Structured Bonding (Dwarves) → Fractured Bonding (Veyrin) → Age of Rider Powers → Present Age.
+Lost Prehistory → Early Civilizations → Age of Natural Magic → Dwarven Rune Revolution → Age of Magical Trade → First Bond (Elves) → Human Awakening → Changing Balance → Structured Bonding (Dwarves) → Gathering of Clans → Fractured Bonding (Veyrin) → Age of Rider Powers → Present Age.
 
-This supersedes the shorter working sequence in section 13 as a planning outline, not official era names or dated chronology. Periods may overlap. Dwarven rune technology predates bonding; Human direct bonding precedes Dwarven and Veyrin adoption. Veyrin imitation of Dwarven bonding techniques follows the development of those techniques. Specific pressures, events, dates and durations remain open.
+This supersedes the shorter working sequence in section 13 as a planning outline, not official era names or dated chronology. Periods may overlap. Dwarven rune technology predates bonding; Human direct bonding precedes Dwarven and Veyrin adoption. Veyrin imitation of Dwarven bonding techniques follows the development of those techniques. Broad pressures and the Gathering of Clans are established in section 18; specific details, exact dates and durations remain open.
 
 ### Session closure and next steps
 
@@ -275,7 +262,7 @@ Advanced rune technology can theoretically impose a bond despite lack of recepti
 All bonds can theoretically be severed by sufficiently advanced magic. Difficulty and risks depend on nature, depth, duration and stability; cooperation and ancestral complexity may matter. Severance can cause severe physical, magical, emotional or cognitive harm, including death. It is not a convenient way to change partners. After death or magical severance, mortal riders return to normal aging extremely slowly, with longer and deeper bonds producing slower return. No retroactive aging; naturally ageless Elves remain ageless. Ordinary physical distance does not sever a bond. Dragon awakening is not lost. Original and accumulated ancestral magical traces are not erased, and severance does not bypass ancestral eligibility restrictions. Working explanation: active connection versus residual magical imprint; exact mechanisms and restoration of a severed bond remain open, as does whether a surviving rider can bond another dragon.
 
 ### Established: natural dragon magic
-Magic is the same natural phenomenon as in section 15. Dragons possess inherent magical capabilities, individual affinities and learned abilities; bonding may unlock additional potential but is not necessary for magic. Awakening enables increasingly deliberate manipulation. Regional ancestry influences but does not dictate breath and other affinities. Multiple abilities may be learned beyond dominant natural talents. Fire, frost, electricity and wind are illustrative expressions, not an exhaustive list or fixed regional assignments. Detailed costs, limits and elemental mechanics deferred to Session 4.
+Magic is the same natural phenomenon as in section 15. Dragons possess inherent magical capabilities, individual affinities and learned abilities; bonding may unlock additional potential but is not necessary for magic. Awakening enables increasingly deliberate manipulation. Regional ancestry influences but does not dictate breath and other affinities. Multiple abilities may be learned beyond dominant natural talents. Fire, frost, electricity and wind are illustrative expressions, not an exhaustive list or fixed regional assignments. Broad magical laws are established in section 17; detailed costs and elemental mechanics remain open.
 
 ### Established direction: territories and society
 Dragons are naturally territorial but can migrate, explore and establish new territories. Resources, nesting, disputes, environmental and magical changes, civilization pressures and personal interests can motivate migration. Ancient migration routes may influence settlements. Regional populations remain connected through migration and interbreeding.
@@ -287,4 +274,88 @@ Provisional governance direction (accepted for now): decentralized regional soci
 Approved philosophical possibilities: partnership, independence, preservation, opposition to rider institutions, supremacy and neutrality. These are not yet named factions; bonded status does not dictate ideology. Provisional historical possibility (accepted for now): some earliest awakened dragons may survive into the present and remember pre-rider history, without knowing true species or world origins.
 
 ### Session closure
-Session 3 complete for broad dragon foundations. Next: Session 4, nature and laws of magic (energy, affinity, resonance, costs, limitations, training, runes and consequences). Preserve open details above, especially population, governance, historical individuals, exact biological mechanisms and severance/restoration. No gameplay implementation is authorized by this lore consolidation.
+Session 3 complete for broad dragon foundations. Sessions 4–12 are consolidated below. Preserve open details above, especially population, governance, historical individuals, exact biological mechanisms and severance/restoration. No gameplay implementation is authorized by this lore consolidation.
+
+
+## 17. Nature and laws of magic — session 4 (approved)
+
+Magic permeates the world and is generally abundant. Energy circulates through natural cycles and currents; living beings, materials and locations absorb, concentrate, store and release it. Affinity is individual capacity to perceive and manipulate magic; resonance is interaction with energy, living beings and structures. Natural strengths differ, but additional abilities can be developed through study and experience. Basic abilities may emerge instinctively; sophisticated manipulation requires knowledge, experimentation and training.
+
+Ordinary limitations primarily lie in practitioner channeling capacity, affinity, endurance, concentration, knowledge and control, or engineered system throughput, materials and stability. Energy availability can matter in exceptional environments or stored-energy applications. Excessive manipulation can cause exhaustion, feedback, injury or death. Magic is morally neutral; civilizations regulate dangerous applications including forced bonding and invasive mental manipulation. Healing assists and accelerates recovery; complex injuries require expertise, and resurrection and effortless regeneration are not possible.
+
+Rune engineering follows discoverable underlying principles with different materials, configurations and traditions. Existing accessibility and energy-source rules in section 15 remain intact. Riders and dragons retain individual magical capabilities but can exchange energy and coordinate effects through their bond; neither is an unlimited source for the other. Exact transfer mechanics, costs and gameplay effects remain open.
+
+### Established: rare magical environmental damage
+
+Catastrophic magical events or mistakes can leave regions drained, weakened or unresponsive to magic, potentially permanently. Ordinary magic use is not assumed to meaningfully deplete the environment. Temporary and long-lasting damage are also possible. Natural concentrations and fluctuations remain compatible with general abundance. Potential causes (not established events) include failed experiments, destroyed rune structures, historical conflicts and disrupted natural currents. Natural spellcasting may weaken or fail; ambient-powered runes may become unreliable. Effects on stored-energy runes, dragon abilities, flight, communication, existing bonds and longevity remain open. Do not assume suppression automatically severs a self-sustaining bond or erases awakening or ancestral traces.
+
+## 18. Historical framework — session 5 (approved)
+
+Surviving records extend beyond 30,000 years; ancient records are fragmentary and generally become more reliable toward the present. Elves possess the oldest surviving records, but actual civilization development order and origins remain unknown. The First Bond occurred approximately 5,000–8,000 years ago. Dwarven rune engineering arose centuries or millennia before it, enabling extensive trade. Human direct bonding spreads relatively shortly after Elven discovery through individual Elven–Human cooperation despite opposition from some Elven institutions. Human awakening and increasing influence produce gradual economic rivalry, political anxiety and intermittent conflict. Dwarven bonding research begins with scientific ambition and becomes strategically necessary. Multiple regional wars, catastrophes and magical disasters leave ruins, displacement and competing accounts.
+
+Technological development varies by region: magical alternatives reduce incentives for some conventional inventions, historical disruptions interrupt progress, and long-lived institutions sometimes resist disruptive change. Lost ancient capabilities are possible, not specified.
+
+Working chronology (not official age names; periods may overlap): Lost Prehistory → Earliest Recorded Age / Early Civilizations → Age of Natural Magic → Dwarven Rune Revolution → Age of Magical Trade → First Bond → Early Rider Age → Human Awakening → Changing Balance → Structured Bonding → Gathering of Clans → Fractured Bonding → Age of Rider Powers → Present Age.
+
+### Gathering of Clans — approved historical concept, working title
+
+After Dwarven structured bonding emerges, major Veyrin clan leaders recognize the strategic threat of all three other peoples developing riders. They temporarily set aside rivalries and coordinate efforts to acquire the secrets of rune-mediated bonding through whatever means available. Different clans pursue trade, negotiation, observation, covert acquisition, captured artifacts and conflict; they combine their discoveries. Unable to fully reproduce Dwarven regulating principles, their efforts yield the first successful fractured bond and an independent Veyrin rider tradition. Later clans develop competing applications. Official name, participants, location, dates, duration and long-term alliance consequences remain open.
+
+## 19. Geography — session 6 (approved)
+
+One large primary continent, neighboring continents and substantial island regions. Elven settlement tendencies: ancient forests, river valleys and coasts; Dwarven: mountains, mineral-rich plateaus and arid regions; Human: fertile plains, rivers, coasts and trade corridors; Veyrin: grasslands, mountains, forests and harsher frontiers. These are not exclusive territories or confirmed original homelands. Most landscapes are natural; unusual magical concentrations and historical disturbances occur selectively. Dragon territories, nesting grounds and migration corridors overlap civilizations. Established civilizations possess reliable regional maps; distant regions remain poorly understood. Emberwake Marches placement and wider political significance remain open; approved Cinderwatch fiction is preserved.
+
+### Dragon Homeland — approved concept, working name
+
+A vast, geographically isolated island lies far beyond commonly traveled waters. It contains extensive mountain, woodland, coastal and desert environments supporting all four established regional dragon populations. The majority of the world's dragons dwell there, with substantial populations elsewhere. Its existence and precise location remain largely unknown to the four peoples; remoteness and difficult accessibility make discovery and travel especially challenging without flight. It contains diverse territories, nesting grounds, communities and gathering places. No unified government or common political philosophy is implied. Its status as original dragon birthplace is unknown.
+
+The island is a substantial optional late-game region. Access requires discovering specific events, acquiring relevant knowledge and developing sufficient dragon traversal capabilities. Discoveries may occur throughout the game and gradually reveal the island and route. Access becomes possible sufficiently before the finale to allow exploration and continued use of rewards. Discovery and visitation are not required to complete the main story. Significant optional island quests provide meaningful permanent rewards, potentially increased attributes, advanced magic, specialized dragon abilities or enhanced rider–dragon cooperation. Exact discovery events, prerequisites, questlines, rewards and balance remain open. Proposed campaign percentages, mastery choices, quest names, population percentages and reasons for isolation are not fixed canon. Official name, location, dimensions, ecology, history and population distribution remain open; reconcile carrying capacity with section 16's provisional worldwide estimate.
+
+## 20. Nations and civilizations — session 7 (approved)
+
+Multiple nations and cultures exist within each people, including mixed settlements. Elven councils, monarchies and scholarly institutions; Human kingdoms, city-states, merchant powers and magical institutions; Dwarven kingdoms and strong guilds; Veyrin clans, confederations and occasional larger kingdoms coexist. These are broad possibilities, not exclusive racial systems. Medieval foundations coexist with sophisticated rune-powered infrastructure in developed regions. Extensive international trade creates mutual dependence despite rivalry; mixed settlements are common along trade routes and frontiers, less common in isolated traditional homelands. Long-lived riders may become enduring rulers and elites or face restrictions, distrust and isolation. Reproduction, mortality and environmental capacity vary by species; fixed demographic rates remain open.
+
+## 21. Religion and mythology — session 8 (approved)
+
+No objectively confirmed religious explanation exists. Elven nature-oriented traditions and philosophical schools; Human diverse organized religions and local beliefs; Dwarven ancestral reverence, craftsmanship, religious and rationalist schools; Veyrin clan traditions involving ancestors, natural forces, strength and survival; and awakened dragon philosophies and spiritual traditions coexist. No people is culturally uniform. Dragons do not know their ultimate origins. The First Bond's natural mechanism is generally accepted, while its spiritual significance remains debated. Apparent miracles and unexplained events need not have verifiable magical or divine explanations.
+
+## 22. Rider institutions and present world — sessions 9–10 (approved)
+
+National orders, independent riders, academies, family traditions and mercenary organizations coexist. Egg access varies through dragon agreements, sanctuaries, inheritance, political control and wilderness encounters. Institutions set eligibility but cannot guarantee voluntary compatibility; forced bonding is the dangerous exception. Academies, apprenticeships, cultural traditions and independent training coexist. Forced bonding is condemned or prohibited in many societies but secretly practiced or defended by some factions. Dragon legal recognition varies, including competing standards for awakening, property, military status and sovereignty; legal ownership does not grant magical control. Rider military service varies by nation, order and status. Earlier alliances, treaties and limited organizations exist, but no universally recognized rider order governs riders. Rare ancestral rebonding creates prestigious families and succession disputes without guaranteeing hereditary power.
+
+Present climate: fragile peace, escalating regional conflicts and fear of a larger rider war. Tensions arise from rider power, magical technology, resources, territory and historical grievances. Elven societies disagree about preserving influence, cooperation and tradition; Human nations and magical institutions seek influence, security and independence; Dwarven powers protect expertise, trade and strategic independence; Veyrin clans seek security, recognition, resources and influence, some aggressively expanding. Dragon communities pursue competing positions including partnership, independence and opposition. Several interconnected events involving political conflict, dangerous research and dragon exploitation escalate toward a civilization-wide crisis. Multiple antagonists retain independent goals and agency.
+
+### The Architect and the Network — approved antagonist framework
+
+A concealed individual (working design name: the Architect) leads a hidden organization (the Network) whose influence extends across civilizations. The Architect seeks a unified world under their own authority. Their deeper motivation, identity, species, age, history and preferred methods remain open. The Network exploits genuine grievances and political tensions rather than creating every problem. Its members may have different motivations and knowledge of the ultimate objective. Specific membership, infiltration, operations and origins remain open. The player gradually discovers connections between apparently unrelated events. Defeating the Architect does not automatically resolve the underlying political problems. Whether widespread war is the Architect's preferred means or one available strategy remains open.
+
+## 23. Narrative and player integration — session 11 (approved)
+
+The player selects race and background, with meaningful differences in opening experiences. The game begins before meeting their dragon, superseding the earlier already-bonded draft. First encounters vary by race, background and circumstances while respecting established bonding rules. Starting locations are deferred until geography and nations are developed. The player begins as an ordinary individual and earns influence through relationships, choices and achievements, not predetermined chosen status. Dragon appearance is customizable; personality is independently determined. Exact customization and introductory implementation remain open.
+
+Structured central narrative within an increasingly open world, with optional exploration and meaningful choices. Themes combine trust, autonomy and the rider–dragon relationship; political power, responsibility and civilization; exploration, history and magical mysteries. The relationship is the personal foundation. The player develops relationships with multiple factions and influences cooperation or opposition. The dragon has independent opinions and may resist decisions; major relationship consequences require meaningful narrative circumstances. Significant choices affect relationships, settlements, factions and outcomes; smaller choices shape personal experiences.
+
+Multiple political and narrative outcomes are supported, including widespread war that the player fails to prevent or deliberately permits. A unified rider order is one possible outcome, not mandatory. Other illustrative ending directions include independent alliances, dragon sovereignty, preserved balance and revolutionary change; exact endings remain open. The Dragon Homeland is optional and not a prerequisite for main-story completion.
+
+## 24. World atlas — session 12 (approved)
+
+Geographically believable illustrated fantasy atlas with relief, natural terrain and readable cartography. Separate world, regional, local and settlement maps; retain the authoritative World → Region → Area → POI → Structure → Room hierarchy. Defined borders in developed regions, disputed frontiers and overlapping dragon territories. Settlements follow waterways, resources, defensive terrain, trade routes and history. Known civilization maps are available; detailed landmarks, hidden routes and unexplored territories require discovery. Geographically connected regions with practical transitions and expanded traversal as the dragon matures. Historical maps depict changing borders, lost settlements, migrations and former rider territories. Regional languages and naming traditions coexist with translated common names and older historical names. The Dragon Homeland remains largely unknown on ordinary maps; its optional discovery progression is defined broadly in section 19. Preserve persistent places and exploration authority in section 9.
+
+## 25. Phase II roadmap — detailed world creation
+
+Phase I foundational sessions 1–12 complete and approved, December 20, 2026. Completion means broad foundations are established, not that every detail is resolved.
+
+1. Racial appearance, biology and cultural identities.
+2. Preliminary continental geography.
+3. Detailed historical timeline, figures and events.
+4. Nations, kingdoms, clans and civilizations.
+5. Languages, religions and cultural traditions.
+6. Cities, settlements and economic networks.
+7. Named rider institutions and dragon communities.
+8. Present-day political relationships and conflicts.
+9. The Architect, the Network and other major characters.
+10. Central narrative and branching outcomes.
+11. Detailed illustrated world atlas.
+12. Gameplay and worldbuilding integration.
+
+History, geography and civilization development remain iterative. Retain unresolved questions from earlier sections, including precise magical environmental suppression, bonding restoration and surviving rider rebonding, ancestral effects, demographics, Dragon Homeland ecology and rewards, antagonist motivation and specific endings. No gameplay implementation or change to authoritative design constitutions is authorized by this revision.
