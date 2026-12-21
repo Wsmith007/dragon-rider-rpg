@@ -1,6 +1,6 @@
 # Emberbound — World Bible
 
-**Revision:** 0.6 — The World of Aevaryn, December 20, 2026  
+**Revision:** 0.7 — Political atlas consolidation, December 20, 2026  
 **Scope:** Fiction and long-term narrative intent; not an implementation specification.  
 **Authority:** Supporting design document; established lore is the central reference for fictional history, subject to existing approved fiction and explicit user decisions. Do not override existing Level 1 design constitutions or live system checkpoints.  
 **Recovery date:** December 18, 2026 (local time).
@@ -396,7 +396,7 @@ Working land areas: Eldara 9.4 million km²; Norveth 3.2 million km² (northeast
 
 Eldara regions: Letharis (western forests and river valleys); Kharadun (northern/central mountains); Valdren (fertile central plains); Gorvath (eastern grasslands/highlands); Thalmere (southwestern coast/deltas); Ashkar (southeastern arid plateaus); Frostveil (far north); Emberwake Marches (southern frontier, Cinderwatch Ridge); Hollow Reach (central-southeastern magical disaster region); Sundered Isles (southeastern archipelago). Western moisture and Kharad Spine rain shadows explain forest, grassland and desert distribution.
 
-Mountains: Kharad Spine, Thrakfang Peaks (eastern extension), Pale Crown Mountains (north), Avar Hills (western foothills), Embercrest Ridge (southern highlands), Gorath Highlands (east), Kaz Varn Plateau (southeast).
+Mountains: Kharad Spine, Thrakfang Peaks (distinct eastern range), Pale Crown Mountains (north), Avar Mountains (including Avar Hills), Embercrest Mountains (including Embercrest Ridge), Gorath Highlands (east), Kaz Varn Range and Plateau (southeast).
 Rivers: Ael west through Letharis to Western Deep; Valen south through Valdren; Khar mountain tributary of Valen; Gorath east through clan territories; Serath through southeastern drylands. Lakes: Miravel (Valen–Khar basin), Frostmere (glacial north), Thir (Elven memory traditions).
 Waters: Western Deep, Pale Sea (north), Sapphire Sea (south), Veiled Ocean (east), Southern Expanse, Serath Strait (Sundered Isles), Crownward Bay (western commercial harbor).
 
@@ -410,7 +410,7 @@ Waters: Western Deep, Pale Sea (north), Sapphire Sea (south), Veiled Ocean (east
 | Ashkar Dominion | Varn Kaz | Dwarven-led desert engineering state |
 | Seravelle | Serathiel | Maritime Elven kingdom |
 | Free Cities of Miravel | Miravoss | Multicultural commercial and scholarly federation |
-| Kingdom of Northwatch | Winterhold Keep | Northern Human frontier monarchy |
+| Kingdom of Northwatch | Paleguard Keep | Northern Human frontier monarchy |
 | Uldrak Holds | Uldrak | Independent mountain Veyrin territories |
 | Principality of Caerwyn | Caerwyn | Human–Elven border state |
 | Emberwake Free Marches | Ashford (principal market town) | Loosely governed frontier |
@@ -543,3 +543,7 @@ All twelve roadmap topics now have approved setting-level development. This is n
 Next work: detailed atlas and geographic validation; expand secondary continents, political borders, settlements, demographics and food webs; develop language lexicons, historical figures and quest details; review other repository documents for consistency; translate approved lore into scoped gameplay tasks only when separately authorized. A future modular worldbuilding directory may split this reference into geography, peoples, languages, chronology, figures, nations, religions, economy, factions, characters, homeland, narrative and atlas documents; this revision keeps one central file to avoid duplication.
 
 Source: December 20, 2026 Phase II creative delegation, comprehensive setting draft, explicit corrections (balanced populations, Elven Architect, Elves least populous), and approval to update. Latest user decisions supersede earlier proposed demographic distributions and Human Architect. No gameplay code changes.
+
+## 34. Phase III — approved Dwarven political revision
+
+Exactly four independent Dwarven kingdoms in Eldara: Kharadun (Durn Kharad, Kharad Spine), Thrakvald (Durn Thrak, Thrakfang Peaks), Avarhald (Varn Avar, Avar Mountains), Varnhold (Varnholt, Embercrest Mountains). Exactly two in Norveth: Skarhald (Durn Skar, Skarven Spine) and Iskadur (Kaz Iskar, Eternal Crown). No independent Dwarven kingdoms in Sareth; Dwarven communities remain present. Kazgrim (Kaz Durn, Pale Crown Mountains) is a northern province of Kharadun, not a sovereign kingdom. Ashkar remains an independent Dwarven-led dominion, Durn Varn an independent city-state; neither is counted as a kingdom. Northwatch capital renamed Paleguard Keep. Worldwide Dwarven population remains 13 million. These explicit decisions supersede earlier atlas drafts. Historical incorporation of Kazgrim and disposition of former Sareth kingdom proposals require reconciliation. Detailed atlas, ecological and geographical validation, national demographics and production maps remain pending. No gameplay changes.
