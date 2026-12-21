@@ -1,6 +1,6 @@
 # Emberbound — World Bible
 
-**Revision:** 0.5 — completed foundational worldbuilding and Dragon Homeland, December 20, 2026  
+**Revision:** 0.6 — The World of Aevaryn, December 20, 2026  
 **Scope:** Fiction and long-term narrative intent; not an implementation specification.  
 **Authority:** Supporting design document; established lore is the central reference for fictional history, subject to existing approved fiction and explicit user decisions. Do not override existing Level 1 design constitutions or live system checkpoints.  
 **Recovery date:** December 18, 2026 (local time).
@@ -24,7 +24,7 @@ The four playable peoples are Humans, Elves, Dwarves and Veyrin. All four existe
 | Veyrin | Approximately 200 years |
 | Dragons | Ageless, but can be killed |
 
-Ageless does not mean invulnerable. Exact maturation, reproduction and demographics remain open. Bonded longevity and unknowable origins are established in section 13.
+Ageless does not mean invulnerable. Working maturation, reproductive tendencies and population estimates are in section 26; exact reproductive rates remain open. Bonded longevity and unknowable origins are established in section 13.
 
 ## 3. Historical sequence — established
 
@@ -35,7 +35,7 @@ Ageless does not mean invulnerable. Exact maturation, reproduction and demograph
 5. The current era is marked by increasing tensions among races and rider factions.
 6. A unified rider order is one possible future narrative outcome, not a predetermined conclusion or an existing universal institution.
 
-Recorded history extends beyond 30,000 years; the First Bond occurred approximately 5,000–8,000 years ago. Exact dates, official age names, first rider identities, wars, treaties and founders remain open. The numbered sequence is editorial organization, not official era naming.
+Recorded history extends beyond 30,000 years; the First Bond occurred approximately 5,000–8,000 years ago. Phase II establishes named ages, dates, founders and major events in section 28; ancient dates remain approximate. The numbered sequence is editorial organization, not official era naming.
 
 ## 4. Magic — established
 
@@ -86,7 +86,7 @@ A living medieval-style settlement with a circular cobbled market and fountain, 
 
 ### World map — established broad framework; detailed layout open
 
-One large primary continent, neighboring continents and substantial island regions are established, including the isolated Dragon Homeland (section 19). Exact continental layout, distances, political borders and names remain open. Crownlands, Elderwood, Ironspine Mountains, Veilwilds, Ashen Reach, Frostbound North, Shattered Coast and Dragonwilds were new proposals in the December map prompt, not recovered canon. Their racial associations and terrain are also proposals. Do not import them as established geography.
+One large primary continent, neighboring continents and substantial island regions are established, including the isolated Dragon Homeland (section 19). Named landmasses and regional geography are in section 27; exact distances, coastlines and surveyed borders remain open. Crownlands, Elderwood, Ironspine Mountains, Veilwilds, Ashen Reach, Frostbound North, Shattered Coast and Dragonwilds were new proposals in the December map prompt, not recovered canon. Their racial associations and terrain are also proposals. Do not import them as established geography.
 
 ## 8. Narrative
 
@@ -327,11 +327,11 @@ Present climate: fragile peace, escalating regional conflicts and fear of a larg
 
 ### The Architect and the Network — approved antagonist framework
 
-A concealed individual (working design name: the Architect) leads a hidden organization (the Network) whose influence extends across civilizations. The Architect seeks a unified world under their own authority. Their deeper motivation, identity, species, age, history and preferred methods remain open. The Network exploits genuine grievances and political tensions rather than creating every problem. Its members may have different motivations and knowledge of the ultimate objective. Specific membership, infiltration, operations and origins remain open. The player gradually discovers connections between apparently unrelated events. Defeating the Architect does not automatically resolve the underlying political problems. Whether widespread war is the Architect's preferred means or one available strategy remains open.
+A concealed individual (working design name: the Architect) leads a hidden organization (the Network) whose influence extends across civilizations. The Architect seeks a unified world under their own authority. Section 31 establishes the Architect as Caelthir Vaeloren, an ancient Elf; his deeper motivation and exact methods remain subject to narrative development. The Network exploits genuine grievances and political tensions rather than creating every problem. Its members may have different motivations and knowledge of the ultimate objective. Specific membership, infiltration, operations and origins remain open. The player gradually discovers connections between apparently unrelated events. Defeating the Architect does not automatically resolve the underlying political problems. Whether widespread war is the Architect's preferred means or one available strategy remains open.
 
 ## 23. Narrative and player integration — session 11 (approved)
 
-The player selects race and background, with meaningful differences in opening experiences. The game begins before meeting their dragon, superseding the earlier already-bonded draft. First encounters vary by race, background and circumstances while respecting established bonding rules. Starting locations are deferred until geography and nations are developed. The player begins as an ordinary individual and earns influence through relationships, choices and achievements, not predetermined chosen status. Dragon appearance is customizable; personality is independently determined. Exact customization and introductory implementation remain open.
+The player selects race and background, with meaningful differences in opening experiences. The game begins before meeting their dragon, superseding the earlier already-bonded draft. First encounters vary by race, background and circumstances while respecting established bonding rules. Starting settlements are established in section 32; exact opening quests remain open. The player begins as an ordinary individual and earns influence through relationships, choices and achievements, not predetermined chosen status. Dragon appearance is customizable; personality is independently determined. Exact customization and introductory implementation remain open.
 
 Structured central narrative within an increasingly open world, with optional exploration and meaningful choices. Themes combine trust, autonomy and the rider–dragon relationship; political power, responsibility and civilization; exploration, history and magical mysteries. The relationship is the personal foundation. The player develops relationships with multiple factions and influences cooperation or opposition. The dragon has independent opinions and may resist decisions; major relationship consequences require meaningful narrative circumstances. Significant choices affect relationships, settlements, factions and outcomes; smaller choices shape personal experiences.
 
@@ -359,3 +359,187 @@ Phase I foundational sessions 1–12 complete and approved, December 20, 2026. C
 12. Gameplay and worldbuilding integration.
 
 History, geography and civilization development remain iterative. Retain unresolved questions from earlier sections, including precise magical environmental suppression, bonding restoration and surviving rider rebonding, ancestral effects, demographics, Dragon Homeland ecology and rewards, antagonist motivation and specific endings. No gameplay implementation or change to authoritative design constitutions is authorized by this revision.
+
+
+## 26. Phase II — Aevaryn: peoples, languages and demographics
+
+Approved December 20, 2026, following creative delegation and user revisions. Phase II is an approved setting framework, not an exhaustive encyclopedia or implementation specification. Explicit foundational decisions retain priority. Working numerical estimates and pacing targets are subject to validation.
+
+World: Aevaryn. Primary continent: Eldara. Present year: 6482 AB (After the First Bond; BF means Before the First Bond, with zero marking the event). Present era: Age of Fractured Peace. The Sundering War is a possible future historical name, not an inevitable event.
+
+| People | Population estimate | Adult height | Physical maturity | Reproduction |
+|---|---:|---|---|---|
+| Humans | 15 million | 5'0"–6'6" | 18–22 | Frequent relative to others |
+| Dwarves | 13 million | 4'2"–5'2" | 30–40 | Infrequent |
+| Veyrin | 12 million | 6'2"–7'6" | 20–25 | Moderate |
+| Elves | 8 million | 5'8"–6'10" | 25–35 | Exceptionally infrequent |
+
+Total 48 million known-world humanoids. Elves are the least populous; Humans do not overwhelmingly outnumber other peoples. Natural lifespans and affinity rules remain unchanged. Human active affinity 35–45% (5.25–6.75 million); Elves nearly universal (nearly 8 million); Dwarves and Veyrin exceptionally rare. Rune operators are not counted as natural magic users. Exact birth and death rates remain open.
+
+Humans: diverse complexions, builds and features; adaptable institutions, education, inheritance and social advancement. Timber and stone architecture, tiled roofs, markets, farms, linen/wool/leather clothing. Ageless riders create political and class tensions.
+
+Elves: elongated ears, generally lean builds, subtly enhanced hearing and vision, diverse appearance. Naturally ageless after maturity, low reproduction and historical mortality explain smaller populations. Memory, stewardship, craftsmanship, natural philosophy and accumulated expertise; entrenched ancient institutions can resist change. Woodland integrated architecture, terraces, gardens, coastal pale stone and bronze, layered embroidered clothing. Not inherently wiser or morally superior.
+
+Dwarves: compact robust skeletons, dense musculature, cold and low-light adaptation (not sight in total darkness); facial hair varies by individual and population. Craft, precision, apprenticeship, accountability, guilds and ancestral houses. Mountain citadels, subterranean halls, ventilation, bridges, water management; heavy fabrics, leather, metal clasps and guild insignia. Reformers and traditionalists disagree about knowledge access.
+
+Veyrin: imposing muscular builds, pronounced brows, strong jaws, short lower tusks and horns in both sexes; slate, olive, earthy brown and reddish skin tones. Horn shapes vary; greater food requirements. Clan kinship, courage, endurance, independence, reputation and protection; strength may mean intellect, leadership, craft or physical prowess. Nomadic and settled cultures, fortified timber and stone, portable dwellings, communal halls, leather/wool/fur, woven textiles and clan markings. Not intellectually inferior. No race is restricted to a class or uniform culture.
+
+### Languages and naming
+
+Aeldren (Elven, flowing vowels and compounds); Kharadic (Dwarven, compact strong consonants and technical vocabulary); Veyrath (Veyrin, rhythmic oral traditions and clan titles); Eldric (Human and international trade language, regional dialects); Thalren (southern maritime language, open vowels); Deep Resonance (dragon nonverbal conceptual imagery, emotions and memories, never audible speech). Multilingualism common in trade centers. These are naming systems, not complete constructed languages.
+
+Roots: Aeldren Ael=light/clarity, Vael=sky/freedom, Leth=forest/growth, Thir=memory/continuity, Sera=water/flowing, Avar=guardian, Thara=land/sanctuary. Kharadic Khar=stone/foundation, Durn=fortress, Varn=forge/fire, Kaz=depth, Thrak=iron/strength, Grim=oath. Veyrath Veyr=kin/people, Gor=strength, Rakh=blood/ancestry, Drav=hunt, Uld=endurance, Keth=gathering/union. Human surnames derive from places, occupations or ancestry; Dwarven from houses/craft lineages; Veyrin from clans/earned distinctions; Elven names may change over a lifetime. Dragon names are accepted translations or approximations, not spoken dragon language. Historical names may be irregular.
+
+## 27. Geography, nations and atlas
+
+Working land areas: Eldara 9.4 million km²; Norveth 3.2 million km² (northeast, cold forests/tundra); Sareth 4.1 million km² (southwest, dry interiors and coastal trade); Vaelthara 1.9 million km² (remote eastern/southeastern dragon island-continent). Other landmasses may exist. These are developer-facing estimates, not surveyed in-world knowledge.
+
+Eldara regions: Letharis (western forests and river valleys); Kharadun (northern/central mountains); Valdren (fertile central plains); Gorvath (eastern grasslands/highlands); Thalmere (southwestern coast/deltas); Ashkar (southeastern arid plateaus); Frostveil (far north); Emberwake Marches (southern frontier, Cinderwatch Ridge); Hollow Reach (central-southeastern magical disaster region); Sundered Isles (southeastern archipelago). Western moisture and Kharad Spine rain shadows explain forest, grassland and desert distribution.
+
+Mountains: Kharad Spine, Thrakfang Peaks (eastern extension), Pale Crown Mountains (north), Avar Hills (western foothills), Embercrest Ridge (southern highlands), Gorath Highlands (east), Kaz Varn Plateau (southeast).
+Rivers: Ael west through Letharis to Western Deep; Valen south through Valdren; Khar mountain tributary of Valen; Gorath east through clan territories; Serath through southeastern drylands. Lakes: Miravel (Valen–Khar basin), Frostmere (glacial north), Thir (Elven memory traditions).
+Waters: Western Deep, Pale Sea (north), Sapphire Sea (south), Veiled Ocean (east), Southern Expanse, Serath Strait (Sundered Isles), Crownward Bay (western commercial harbor).
+
+| Polity | Capital | Identity |
+|---|---|---|
+| Kingdom of Valdren | Crownspire | Human agricultural monarchy, rider aristocracy |
+| Aelthirian Concord | Aelthirion | Elven federation, councils and archives |
+| High Kingdom of Kharadun | Durn Kharad | Dwarven monarch, guilds and houses |
+| Gorvathi Confederation | Keth Gorath | Veyrin clan coalition |
+| Thalmerian League | Mereth | Multicultural maritime merchant federation |
+| Ashkar Dominion | Varn Kaz | Dwarven-led desert engineering state |
+| Seravelle | Serathiel | Maritime Elven kingdom |
+| Free Cities of Miravel | Miravoss | Multicultural commercial and scholarly federation |
+| Kingdom of Northwatch | Winterhold Keep | Northern Human frontier monarchy |
+| Uldrak Holds | Uldrak | Independent mountain Veyrin territories |
+| Principality of Caerwyn | Caerwyn | Human–Elven border state |
+| Emberwake Free Marches | Ashford (principal market town) | Loosely governed frontier |
+| Sundered Isles Compact | Tidehaven | Maritime coalition |
+| Durn Varn | Durn Varn | Independent Dwarven industrial city-state |
+
+Veyrin clans: Rakhul (sovereignty/defense), Kethran (diplomacy), Gorath (highland military), Uldrak (mountain independence), Dravakh (nomadic hunters/scouts), Varnok (artisans/fractured resonance), Tharuk (agriculture/frontier), Morvak (expansionists). Internal disagreements and mixed populations are normal. Exact borders, scale, minor settlements and detailed geography of Norveth/Sareth remain to be developed. Preserve existing Cinderwatch fiction.
+
+## 28. Historical chronology and figures
+
+Ancient dates are approximate. Calendar uses BF/AB, First Bond at 0 AB, present 6482 AB. Oldest surviving records c. 25,600 BF (over 32,000 years old). Ages: Lost Prehistory before 25,600 BF; First Records 25,600–18,000 BF; Rooted Kingdoms 18,000–10,200 BF; Rune 10,200–4,800 BF; Open Roads 4,800 BF–0 AB; Awakening 0–1450 AB; Rival Banners 1450–3200; Broken Crowns 3200–4850; Concords 4850–6100; Fractured Peace 6100–present.
+
+| Date | Event |
+|---|---|
+| 25,600 BF | Thiravel Tablets, oldest surviving Elven inscriptions |
+| 22,300 BF | Permanent settlements in Kharad Spine evidenced |
+| 18,700 BF | Aelvarin woodland civilization |
+| 16,400 BF | Valen agricultural expansion |
+| 14,800 BF | Early Veyrin clan territories recorded |
+| 12,100 BF | Flood of Miravel |
+| 10,200 BF | Kharvek Durnthal demonstrates repeatable structured resonance |
+| 9840 BF | Rune furnaces spread |
+| 8700 BF | First Guild Compact |
+| 7100 BF | Kingdom of Kharadun founded |
+| 5400 BF | Rune infrastructure spreads to Humans |
+| 4800 BF | Open Roads Accord |
+| 3200 BF | Avarren consolidates Valen basin |
+| 1850 BF | Western Elven maritime colonies |
+| 730 BF | War of Three Fords |
+| 90 BF | Aelthir Vaeloren studies wild dragons |
+| 0 AB | Aelthir bonds with mature Vaelkor |
+| 11 | Fellowship of the First Wing founded |
+| 38 | First documented intentional hatchling bond |
+| 76 | Near-hatching receptivity identified |
+| 94 | Caelthir Vaeloren bonds with Varethys |
+| 143 | Aldren Voss bonds with Serynth with help from Seralyth Letharis |
+| 167 | Elven council restricts unauthorized bonding knowledge transfer |
+| 204 | Hearthwing Fellowship founded |
+| 381 | Hereditary affinity documented in Human rider descendants |
+| 612 | Elara Fenwick demonstrates learned awakening in unbonded Human |
+| 940 | Human magical academies spread |
+| 1180 | Human reliance on imported magical services declines |
+| 1450 | War of the Silver Fords |
+| 1630 | Varnhald Resonance Institute |
+| 1980 | Rune structures facilitate living magical connections |
+| 2310 | Brynja Kharvek develops stable structured framework |
+| 2327 | Durnak Varnhald bonds with Tharavex |
+| 2490 | Ironwing Order founded |
+| 2615 | Gathering of Clans at Keth Gorath |
+| 2648 | Clan Varnok collective workshop |
+| 2702 | Dangerous fractured-bond experiments |
+| 2736 | Uldara Kethran bonds with Rhazakar |
+| 2790 | Stormfang Fellowship |
+| 2910 | Gorvathi Confederation |
+| 3200 | All four rider traditions established |
+| 3208 | War of Four Banners |
+| 3271 | Avarren collapses |
+| 3289 | Valdren founded |
+| 3416 | Durn Varn forced-bonding scandal |
+| 3590 | Accord of Open Skies |
+| 3844 | Great Silence devastates Elaroth |
+| 3901 | Hollow Reach largely abandoned |
+| 4120 | War of Ashen Crowns |
+| 4210 | Aldren Voss dies |
+| 4387 | House Voss ancestral rebonding formally documented |
+| 4520 | Serath Maritime Accord |
+| 4711 | Thalmerian League founded |
+| 4850 | Treaty of Miravel |
+| 4876 | Miravel Assembly |
+| 5032 | Forced-bonding restrictions spread |
+| 5186 | Uldara Kethran dies |
+| 5280 | Miravel independent universities |
+| 5410 | First Miravel rider alliance dissolves over nesting dispute |
+| 5583 | Emberwake signal network expands (older roads/watches may predate it) |
+| 5760 | Human rider dynasty removed amid succession disputes |
+| 5914 | Recognizable predecessor of Meridian emerges |
+| 6100 | Accord of Seven Banners weakens |
+| 6227 | Kharadun–Ashkar mineral disputes intensify |
+| 6310 | Gorvathi internal divisions increase |
+| 6386 | Egg trafficking becomes major political issue |
+| 6427 | Cinderwatch route ceases regular operation; cause unknown |
+| 6449 | Maritime attacks increase |
+| 6470 | Miravel renewal of rider regulations fails |
+| 6479 | Interconnected crisis begins escalating |
+| 6482 | Game begins |
+
+First Bond: Aelthir Vaeloren (born c. 418 BF), Elven natural philosopher, observes mature mountain dragon over decades. Landslide traps dragon; Aelthir attempts rescue, dragon shields him from further collapse. Mutual protection triggers resonance after established trust. Vaelkor is the accepted dragon name. Both survive in present, withdrawn/whereabouts largely unknown. First bond is a natural discovery with disputed spiritual significance.
+
+Great Silence: Elaroth scholars construct Grand Resonator to coordinate regional natural currents; catastrophic failure in 3844 leaves persistent magical damage, infrastructure collapse, famine and displacement. Hollow Reach remains weak or unresponsive to magic. Exact mechanism, bond effects and other suppression mechanics remain open. Grand Resonator ruins optional archaeological discovery.
+
+Historical figures: Thiravel Avarien (archivist); Lethara Seravain (Aelvarin founder); Kharvek Durnthal (rune pioneer, deceased); Ordan Thrakgrim (Guild Compact founder); Seralyth Letharis (Human bonding collaborator, alive); Aldren Voss (first Human rider, deceased); Elara Fenwick (learned awakening); Brynja Kharvek (structured bond engineer, deceased); Durnak Varnhald (first Dwarven rider, current status open); Gorvak Rakhul (Gathering organizer); Varnok Draveth (fractured engineer); Uldara Kethran (first Veyrin rider, deceased); Edric Avarren (last Avarren monarch); Maerwyn Valdren (Valdren founder); Thiralen Serath (Grand Resonator designer); Maren Voss (first formally documented ancestral rebonding descendant); Aerathis (dragon, Open Skies organizer). Vaelkor, Serynth, Tharavex and Rhazakar survive; Serynth is unbonded after Aldren's death. Any rebond follows original bloodline/Spark/compatibility rules. Ancient witnesses have subjective memories.
+
+## 29. Religions, traditions, economy
+
+Living Weave (Elven origin): interconnected life, stewardship, sacred forests/springs; divine or natural interpretations. Seven Lights (Human Valen origin): Auren life/renewal, Maelis knowledge/memory, Vareth courage/protection, Sera compassion/healing, Othren death/remembrance, Caldrin craft/labor, Elun freedom/possibility; gods, aspects or symbols depending on branch. Temples provide education, healing and shelter. Eternal Forge (Dwarven): creation, labor, ancestral legacy, oaths; creator belief or ethical philosophy. Path of the Ancestors (Veyrin): clan continuity, storytelling, earned names, no universal priesthood. Open Sky (dragons): autonomy, memory, continuity, divergent views on bonding, no universal authority. None objectively confirmed.
+
+Festivals: Firstwing Day (First Bond); Returning Light (spring); Great Rekindling (rune craft); Gathering of Names (Veyrin ancestry); Lanternwake (lost sailors); Night of Silence (Elaroth remembrance); Open Sky Gathering (dragon memory exchange); Oathrenewal (Dwarven guilds/houses).
+
+Exports: Letharis medicines, scholarship, timber, textiles; Kharadun runes, metals, tools and machinery; Valdren grain, livestock, textiles and goods; Gorvath leather, livestock, horses, minerals and fractured equipment; Thalmere shipping, fish, salt, luxury goods and finance; Ashkar rare minerals, ceramics, desert engineering and specialized runes; Frostveil fur, timber, livestock and minerals. Rune lighting, heating, preservation, reinforcement, pumping/irrigation, detection and stabilization coexist with conventional rural technology. Maintenance and cost limit adoption.
+Trade routes: Crownroad (Crownspire–Miravel–southern Valdren), Ironroad (Kharadun–Human plains), Greenway (Letharis–western coast), Ashroad (Emberwake–Ashkar), Clanroad (Gorvath–eastern trade), Sapphire Passage (southern shipping), Serath Passage (Eldara–Sareth). Cinderwatch historically connected to Ashroad signal network.
+Working currency: copper bit; silver mark=20 bits; gold crown=20 marks; platinum seal=10 crowns. Miravel and Thalmerian coinage widely accepted; gameplay prices open.
+
+## 30. Factions and present-day characters
+
+Fellowship of the First Wing (Elven preservation); Hearthwing Order (Human settlement protection/education, successor to Fellowship); Crownward Riders (Valdren military); Ironwing Order (Dwarven defense/engineering); Stormfang Fellowship (Veyrin protection/mastery); Freewing Compact (independent riders); Miravel Assembly (international diplomacy); Keepers of the Open Sky (dragon autonomy); Unbound (dragon opposition to institutional control); Resonant Circle (research); Ashen Hand (illicit trade); Meridian (hidden Network). No universal rider government.
+
+Present leaders: King Garrick IV Valdren (royal authority); Lady Elowen Voss (ancient Human rider aristocrat); High Councillor Seralyth Letharis (tradition and peace); Prince Avarion Seravelle (maritime influence); High King Ordan VII Kharadun (independence/technology); Guildmaster Bryndal Varnhald (knowledge reform); High Thane Gorvak Kethran (clan unity); Warchief Dravok Morvak (expansion); Chancellor Maren Thalren (trade); Rector Elara Miravoss (research independence); Warden Durnak Ashward (frontier protection).
+Dragons: Vaelkor (first bonded witness), Serynth (first Human-bonded), Tharavex (first Dwarven-bonded), Rhazakar (first Veyrin-bonded), Aerathis (sovereignty/cooperation), Vorthakar (opposes rider institutions), Maelvyr (historian), Seraveth (coastal mediator), Kharvex (mountain guardian), Rhazeth (desert magical mastery).
+
+## 31. Developer-only: Architect and Meridian
+
+Caelthir Vaeloren, Elf, born 2146 BF, approximately 8628 years old; older brother of First Rider Aelthir. Bonded to Varethys in 94 AB. Ancient philosopher and diplomat, founder of Meridian. Supersedes discarded Human Cassian Vaelor proposal. Caelthir supported early bonding, witnessed Human awakening, Dwarven/Veyrin adoption, wars, forced bonding and Great Silence. Repeated diplomatic failures reinforced conviction that independent governments cannot preserve stability. Seeks unified world under his own authority, not necessarily Elven supremacy. Aelthir values cooperation and autonomy; Caelthir increasingly prioritizes control. His deeper motivations may develop further.
+
+Varethys retains autonomy, shares millennia of memories, may question Caelthir's methods and support or oppose him according to narrative circumstances. No magical enslavement implied. Meridian's inner leadership directs political, research, trade and rider influence; members have varying knowledge and motives. Exploits genuine tensions, did not cause every historical disaster. Player may encounter brothers and historical accounts before learning connection. Vaelthara can provide optional perspectives, never required evidence for main story. Exact identities of agents, operations and final confrontation open.
+
+## 32. Vaelthara, origins and narrative
+
+Vaelthara (Elven approximation of dragon concept, land beneath open sky) is the Dragon Homeland. Skycrown Mountains (alpine nesting), Elderwild (forest/rivers), Sunscar Basin (rain-shadow desert), Tideborn Coast (maritime). Locations: First Roost (ancient nesting complex, not proven birthplace), Memory Basin (shared memories), Sunvault (magical training), Open Sky (coastal assembly ground), Lake Serynth, Vaelspire (highest known peak), Stormgate Cliffs, Unremembered Vale (ancient nesting). Working estimate 24,500 of 35,000 living dragons (70%) reside there; 10,500 elsewhere. Ecological carrying capacity, food webs, exact area and population subject to validation. Preserve worldwide bonded/awakening estimates in section 16. No universal island government. Ordinary maps omit it; developer atlas includes it.
+
+Optional questline Echoes of Dragonkind: clues in maritime archives, ruins and awakened dragon encounters, sufficient flight endurance and safe-route knowledge; accessible around final third before finale. Quests explore autonomy, memory, traditions and advanced abilities. Awakening of the Open Sky reward: modest permanent endurance/channeling increase plus specialized mastery (Primal Affinity, United Resonance, Skyborne Mastery or Ancient Perception). Working reward design, exact prerequisites, quest structure, stats and balance open. Never required to finish main story.
+
+Starting settlements: Human Ashford (Emberwake, southern Miravel trade network; circular market/fountain, workshops, housing, farms, watchtower, purposeful NPCs); Elf Lethavelle (woodland gardens, scholars, river crossings); Dwarf Varnholt (mountain mining, workshops, lifts); Veyrin Rakhstead (clan frontier, communal halls, training and hunting). Background affects opening; begins before first dragon encounter; voluntary mutual receptiveness required. Dragon appearance customizable, personality independent.
+
+Main storyline working title The Fracturing of the Sky. Five acts and approximate pacing: First Flame 0–15% (home, first encounter); Beyond the Hearth 15–35% (exploration, institutions, traversal); Broken Banners 35–60% (politics, rights, research, Meridian clues); Gathering Storm 60–85% (mature flight, optional Vaelthara, Architect revelation); Fate of Aevaryn 85–100% (crisis and choices). Nesting attacks, illicit research, trade disputes and mobilization converge; Meridian exploits crisis to promote centralization. Player ordinary, earns influence. Endings: Concord of Wings (unified rider order), Sovereign Accord (independent cooperation), Open Sky (dragon sovereignty), Crown Ascendant (centralization), Broken Banners (widespread war), New Dawn (revolutionary change), Uncertain Peace (immediate crisis prevented, disputes remain). Working ending categories, accumulated decisions rather than single final choice. Dragon opinions independent.
+
+## 33. Phase II status and integration
+
+All twelve roadmap topics now have approved setting-level development. This is not completion of every location, historical event, character, quest, language or atlas asset. Geography remains schematic; no final map image or surveyed borders established. Inspiration draws on general knowledge of fantasy and real history, not exhaustive source research. Naming systems are original working conventions, not full languages. Detailed world scale is distinct from playable representation; prioritize meaningful places, representative settlements and practical traversal. Existing Bond Strength, Sync and Instability systems and design authority remain unchanged.
+
+Next work: detailed atlas and geographic validation; expand secondary continents, political borders, settlements, demographics and food webs; develop language lexicons, historical figures and quest details; review other repository documents for consistency; translate approved lore into scoped gameplay tasks only when separately authorized. A future modular worldbuilding directory may split this reference into geography, peoples, languages, chronology, figures, nations, religions, economy, factions, characters, homeland, narrative and atlas documents; this revision keeps one central file to avoid duplication.
+
+Source: December 20, 2026 Phase II creative delegation, comprehensive setting draft, explicit corrections (balanced populations, Elven Architect, Elves least populous), and approval to update. Latest user decisions supersede earlier proposed demographic distributions and Human Architect. No gameplay code changes.
